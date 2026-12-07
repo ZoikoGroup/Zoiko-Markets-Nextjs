@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
   images: {
-    // Placeholder SVGs (logo, hero images) live under /public until real photos are added.
-    dangerouslyAllowSVG: true,
+    // Static export cannot use Next's image optimizer; images are served as they are.
+    // (The SVGs under /public still work, so dangerouslyAllowSVG is not needed.)
+    unoptimized: true,
   },
 };
 
