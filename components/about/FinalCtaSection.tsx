@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Button, ScrollReveal } from "@/components/shared";
+import { Button } from "./Button";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function FinalCtaSection() {
   return (

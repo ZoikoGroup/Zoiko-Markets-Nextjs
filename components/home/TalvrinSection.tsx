@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 import { cn } from "@/lib/utils";
 
 const TAGS = ["UK Gilts", "US Treasuries", "Product concept"];

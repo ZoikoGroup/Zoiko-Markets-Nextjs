@@ -112,7 +112,7 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
       title: "A specialist markets holding company.",
       description:
         "Built within Zoiko Financial Group Inc. to own, govern and scale businesses serving modern financial markets.",
-      image: "/images/menu/about.png",
+      image: "/images/menu/about.webp",
       imageAlt: "Two colleagues reviewing market data on screens",
       cta: { label: "About Zoiko Markets", href: "/about-us" },
     },
@@ -190,7 +190,7 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
             icon: "scale",
             title: "Portfolio Admission Criteria",
             description: "How a business qualifies for the portfolio.",
-            href: "/portfolio#criteria",
+            href: "/ownership-model",
           },
           {
             icon: "trendingUp",
@@ -212,14 +212,14 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
       title: "Centralise what creates leverage. Decentralise what creates speed.",
       description:
         "Capital discipline and governance stay central; customer intimacy and execution stay close to the business.",
-      image: "/images/menu/our-approach.png",
+      image: "/images/menu/our-approach.webp",
       imageAlt: "Office workspace representing governance in practice",
       cta: { label: "Read the Operating Model", href: "/our-approach#operating-model" },
     },
     footnote: {
       text: "Curious how businesses qualify?",
       linkLabel: "View admission criteria",
-      href: "/portfolio#criteria",
+      href: "/ownership-model",
     },
   },
 
@@ -249,13 +249,13 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
             icon: "target",
             title: "Portfolio Mandate",
             description: "The categories we build and own around.",
-            href: "/portfolio#mandate",
+            href: "/portfolio-mandate",
           },
           {
             icon: "scale",
             title: "Portfolio Admission Criteria",
             description: "How a business qualifies for the portfolio.",
-            href: "/portfolio#criteria",
+            href: "/ownership-model",
           },
           {
             icon: "trendingUp",
@@ -288,7 +288,7 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
       title: "Talvrin — markets, made traceable.",
       description:
         "Evidence-linked public-markets intelligence designed to make market research more traceable and reproducible.",
-      image: "/images/menu/portfolio.png",
+      image: "/images/menu/portfolio.webp",
       imageAlt: "Two analysts reviewing trading screens",
       cta: { label: "Discover Talvrin", href: "/portfolio/talvrin" },
       secondaryCta: { label: "Visit Talvrin.com", href: "#" },
@@ -422,7 +422,7 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
       title: "Where we build and own.",
       description:
         "A portfolio mandate across intelligence, data, technology and infrastructure — not a fixed brand list.",
-      image: "/images/menu/focus-areas.png",
+      image: "/images/menu/focus-areas.webp",
       imageAlt: "Two analysts pointing at market data on a large screen",
       cta: { label: "Explore Focus Areas", href: "/our-approach#focus-areas" },
     },
@@ -504,7 +504,7 @@ export const megaMenus: Record<string, MegaMenuConfig> = {
       title: "Governance before scale.",
       description:
         "Activities, permissions or regulatory status belonging to a portfolio company are never attributed automatically to Zoiko Markets Inc.",
-      image: "/images/menu/governance.png",
+      image: "/images/menu/governance.webp",
       imageAlt: "Looking up at city skyscrapers",
       cta: { label: "Governance Overview", href: "/governance" },
     },

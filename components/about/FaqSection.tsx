@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 import { cn } from "@/lib/utils";
 
 const FAQS = [

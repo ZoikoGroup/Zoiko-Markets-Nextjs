@@ -1,4 +1,4 @@
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 import { DefinitionRow } from "./shared";
 
 const FUNCTIONS = [

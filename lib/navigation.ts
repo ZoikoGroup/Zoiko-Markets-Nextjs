@@ -32,7 +32,7 @@ export const footerNavGroups: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Portfolio Overview", href: "/portfolio" },
       { label: "Talvrin", href: "/portfolio/talvrin" },
-      { label: "Portfolio Criteria", href: "/portfolio#criteria" },
+      { label: "Portfolio Criteria", href: "/ownership-model" },
       { label: "Building & Scaling", href: "/portfolio#building-and-scaling" },
     ],
   },

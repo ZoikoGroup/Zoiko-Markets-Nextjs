@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { MegaMenuConfig } from "@/lib/megaMenu";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/shared";
+import { Button } from "./Button";
 import { MENU_ICONS } from "./menuIcons";
 
 function ChevronRightIcon() {

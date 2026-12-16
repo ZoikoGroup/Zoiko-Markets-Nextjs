@@ -1,4 +1,4 @@
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 import { MENU_ICONS } from "@/components/layout/menuIcons";
 
 const GAPS = [

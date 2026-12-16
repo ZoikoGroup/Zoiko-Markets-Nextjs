@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { FormEvent, ReactNode } from "react";
-import { ScrollReveal, Button } from "@/components/shared";
+import { Button } from "./Button";
+import { ScrollReveal } from "./ScrollReveal";
 import {
   footerNavGroups,
   footerOffices,
