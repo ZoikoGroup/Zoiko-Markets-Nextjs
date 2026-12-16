@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 
 const APPROACH_STEPS = [
   { number: "01", label: "Portfolio stewardship" },

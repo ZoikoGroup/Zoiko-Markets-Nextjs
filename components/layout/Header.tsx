@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { primaryNavLinks, partnerCta } from "@/lib/navigation";
 import { megaMenus } from "@/lib/megaMenu";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/shared";
+import { Button } from "./Button";
 import { MegaMenu } from "./MegaMenu";
 
 function ChevronDownIcon() {

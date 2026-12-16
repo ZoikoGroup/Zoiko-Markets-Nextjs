@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 
 const CATEGORIES = [
   {

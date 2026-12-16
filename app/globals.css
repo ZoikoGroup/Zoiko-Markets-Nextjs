@@ -11,6 +11,10 @@
   --surface-sage: #e8eee7;
   --brand-plum: #34243d;
   --brand-navy: #08111f;
+  --brand-gold-deep: #8b6b2e;
+  --brand-ink: #1d1a21;
+  --surface-warm: #faf8f4;
+  --surface-lavender: #f6f2f7;
 }
 
 @theme inline {
@@ -22,7 +26,12 @@
   --color-surface-sage: var(--surface-sage);
   --color-brand-plum: var(--brand-plum);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-gold-deep: var(--brand-gold-deep);
+  --color-brand-ink: var(--brand-ink);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-lavender: var(--surface-lavender);
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
 body {
@@ -31,17 +40,18 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-@keyframes scroll-indicator {
-  0% {
-    transform: translateY(-100%);
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
-  100% {
-    transform: translateY(100%);
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.animate-scroll-indicator {
-  animation: scroll-indicator 1.8s ease-in-out infinite;
+/* Track must contain its items twice so the -50% loop is seamless. */
+.animate-marquee {
+  animation: marquee 40s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

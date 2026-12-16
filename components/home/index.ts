@@ -7,3 +7,5 @@ export { ApproachSection } from "./ApproachSection";
 export { TeamBannerSection } from "./TeamBannerSection";
 export { FaqSection } from "./FaqSection";
 export { FinalCtaSection } from "./FinalCtaSection";
+export { Button } from "./Button";
+export { ScrollReveal } from "./ScrollReveal";

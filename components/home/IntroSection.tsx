@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 
 const OWNERSHIP = [
   { label: "Zoiko Financial Group Inc.", caption: "Parent company", indent: 0, bold: false },

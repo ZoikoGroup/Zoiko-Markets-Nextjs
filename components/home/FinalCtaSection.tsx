@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ScrollReveal, Button } from "@/components/shared";
+import { Button } from "./Button";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function FinalCtaSection() {
   return (
@@ -30,7 +31,7 @@ export function FinalCtaSection() {
         <ScrollReveal delay={0.15}>
           <div className="group relative aspect-[454/382] w-full overflow-hidden">
             <Image
-              src="/images/home/cta-meeting.png"
+              src="/images/home/cta-meeting.webp"
               alt="Zoiko Markets team meeting with a prospective partner"
               fill
               sizes="40vw"

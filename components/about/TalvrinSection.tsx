@@ -1,4 +1,5 @@
-import { Button, ScrollReveal } from "@/components/shared";
+import { Button } from "./Button";
+import { ScrollReveal } from "./ScrollReveal";
 import { cn } from "@/lib/utils";
 
 const STEPS = [

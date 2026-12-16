@@ -15,3 +15,5 @@ export { ValuesSection } from "./ValuesSection";
 export { GovernanceSection } from "./GovernanceSection";
 export { FaqSection } from "./FaqSection";
 export { FinalCtaSection } from "./FinalCtaSection";
+export { Button } from "./Button";
+export { ScrollReveal } from "./ScrollReveal";

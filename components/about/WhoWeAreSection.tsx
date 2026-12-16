@@ -1,4 +1,4 @@
-import { ScrollReveal } from "@/components/shared";
+import { ScrollReveal } from "./ScrollReveal";
 
 const HIERARCHY = [
   { label: "Zoiko Group", caption: undefined, indent: 0, bold: false },
