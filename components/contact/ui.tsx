@@ -1,0 +1,100 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+
+export function PageContainer({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "mx-auto w-full max-w-[1280px] px-5 sm:px-[40px]",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function EyebrowRow({
+  children,
+  centered = false,
+  className,
+}: {
+  children: ReactNode;
+  centered?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-[10px]",
+        centered ? "justify-center" : "",
+        className
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="h-[2px] w-[28px] shrink-0 rounded-[2px] bg-[#B4965A]"
+      />
+      <span className="text-[13px] font-semibold uppercase leading-[1.6] tracking-[0.14em] text-[#7A6230]">
+        {children}
+      </span>
+      {centered && (
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-[28px] shrink-0 rounded-[2px] bg-[#B4965A]"
+        />
+      )}
+    </div>
+  );
+}
+
+export function SvgIcon({
+  src,
+  size = 18,
+  className,
+}: {
+  src: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      width={size}
+      height={size}
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+    />
+  );
+}
+
+export function HollowStatePill({
+  label,
+  className,
+}: {
+  label: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex w-fit items-center gap-[7px] rounded-full border border-[#DCDBE0] bg-[#ECECEE] px-[13px] py-[5px] text-[12.5px] font-semibold leading-[1.3] tracking-[0.01em] text-[#4F4C55]",
+        className
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="h-[8px] w-[8px] shrink-0 rounded-full border-2 border-[#4F4C55]"
+      />
+      <span>{label}</span>
+    </span>
+  );
+}
