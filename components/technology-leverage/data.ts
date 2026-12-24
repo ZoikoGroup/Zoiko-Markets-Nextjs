@@ -1,706 +1,530 @@
-import type { ClaimStatus } from "./ui";
+export interface LensQuickLink {
+  label: string;
+  href: string;
+}
 
-export const IMG_BASE = "/images/technology-leverage";
-
-export type StackLayer = {
+export interface LensRoleTab {
   id: string;
-  title: string;
-  subtitle: string;
-  yOffset: number;
-  leaderY: number;
-  labelTop: number;
-};
+  label: string;
+  quote: string;
+  image: string;
+  alt: string;
+  links: LensQuickLink[];
+}
 
-export const HERO_STACK_LAYERS: StackLayer[] = [
+export const LENS_ROLES: LensRoleTab[] = [
   {
-    id: "devtools",
-    title: "Developer infrastructure",
-    subtitle: "Build · release · APIs",
-    yOffset: 95.85,
-    leaderY: 189.93,
-    labelTop: 175.72,
+    id: "cto",
+    label: "CTO or engineering lead",
+    quote: "“What cross-portfolio technical capability might be reusable?”",
+    image: "/images/technology-leverage/lens-cto.webp",
+    alt: "Engineering and technical leaders collaborating",
+    links: [
+      { label: "The five capability areas", href: "#capabilities" },
+      { label: "Developer infrastructure", href: "#explorer" },
+      { label: "How adoption is decided", href: "#adoption-path" },
+    ],
   },
   {
-    id: "identity",
-    title: "Identity",
-    subtitle: "Authn · authz · tenancy",
-    yOffset: 140.22,
-    leaderY: 234.3,
-    labelTop: 220.1,
+    id: "founder",
+    label: "Founder or operator",
+    quote: "“How much autonomy do we keep when reusing group foundations?”",
+    image: "/images/technology-leverage/local-team.webp",
+    alt: "Operating team discussing product priorities",
+    links: [
+      { label: "Center vs operating business", href: "#center-vs-local" },
+      { label: "Six adoption gates", href: "#adoption-path" },
+      { label: "Shared strategic infrastructure", href: "#related" },
+    ],
   },
   {
-    id: "cybersecurity",
-    title: "Cybersecurity",
-    subtitle: "Controls · response",
-    yOffset: 184.6,
-    leaderY: 278.68,
-    labelTop: 264.47,
+    id: "ciso",
+    label: "CISO or risk officer",
+    quote: "“How are isolation, security baselines and rollbacks enforced?”",
+    image: "/images/technology-leverage/cap-03-cybersecurity.webp",
+    alt: "Cybersecurity controls and monitoring",
+    links: [
+      { label: "Risk & rollback steps", href: "#risk-rollback" },
+      { label: "Security & identity pattern", href: "#explorer" },
+      { label: "Security review gate", href: "#adoption-path" },
+    ],
   },
   {
-    id: "ai",
-    title: "AI",
-    subtitle: "Governed assistance",
-    yOffset: 228.97,
-    leaderY: 323.05,
-    labelTop: 308.85,
+    id: "data-ai",
+    label: "Data or AI lead",
+    quote: "“Where does governed AI assistance stop and human review begin?”",
+    image: "/images/technology-leverage/cap-02-ai.webp",
+    alt: "Governed AI workflow and data analysis",
+    links: [
+      { label: "AI & governed assistance", href: "#explorer" },
+      { label: "Hypotheses vs non-claims", href: "#evidence" },
+      { label: "AI output fallback rule", href: "#risk-rollback" },
+    ],
   },
   {
-    id: "cloud",
-    title: "Cloud",
-    subtitle: "Foundations · resilience",
-    yOffset: 273.35,
-    leaderY: 367.43,
-    labelTop: 353.22,
+    id: "partner",
+    label: "Enterprise partner",
+    quote: "“Which claims are published principles versus verified live deployments?”",
+    image: "/images/technology-leverage/related-01-shared-infra.webp",
+    alt: "Enterprise collaboration environment",
+    links: [
+      { label: "How to read claims here", href: "#hero-claims" },
+      { label: "Publishing ledger", href: "#ledger" },
+      { label: "Talvrin illustration", href: "#talvrin" },
+    ],
+  },
+  {
+    id: "governance",
+    label: "Governance reviewer",
+    quote: "“Who signs off on reuse, and what cannot be claimed today?”",
+    image: "/images/technology-leverage/adoption-notes.webp",
+    alt: "Structured governance review notes",
+    links: [
+      { label: "Value evidence & anti-claims", href: "#evidence" },
+      { label: "Leverage mechanics", href: "#mechanics" },
+      { label: "Publishing and evidence", href: "#ledger" },
+    ],
   },
 ];
 
-export const WHAT_IT_IS_ITEMS = [
-  "Optional reuse of group-level capabilities",
-  "Evaluated case by case, with evidence",
-  "Governed by clear decision rights",
-  "A way to focus effort on what’s distinctive",
-];
-
-export const WHAT_IT_ISNT_ITEMS = [
-  "A software storefront or price list",
-  "A mandate to adopt any specific tool",
-  "A claim that a capability is live everywhere",
-  "An inherited certification or guarantee",
-];
-
-export type ClaimKeyCard = {
-  status: ClaimStatus;
-  topBarClass: string;
-  title: string;
-  description: string;
-  footer: string;
-};
-
-export const CLAIM_KEY_CARDS: ClaimKeyCard[] = [
-  {
-    status: "published",
-    topBarClass: "bg-[#34243D]",
-    title: "What we believe",
-    description:
-      "Source-supported corporate positioning from Zoiko Markets’ published materials.",
-    footer:
-      "The idea of leverage, the five capability areas and operating autonomy.",
-  },
-  {
-    status: "proposed",
-    topBarClass: "bg-[#C7913F]",
-    title: "How it could work",
-    description:
-      "Conceptual, illustrative architecture and workflows that are not yet verified.",
-    footer: "Mechanics, adoption gates, deep dives and the stack illustration.",
-  },
-  {
-    status: "verified",
-    topBarClass: "bg-[#2F5A3F]",
-    title: "What’s proven",
-    description:
-      "Approved evidence with an owner, date, geography and expiry.",
-    footer: "None. No capability is presented as verified live.",
-  },
-  {
-    status: "withdrawn",
-    topBarClass: "bg-[#8A2E2E]",
-    title: "What’s pulled",
-    description:
-      "Claims removed after evidence expires or is revoked, with a neutral fallback.",
-    footer: "None currently — the rule applies if evidence lapses.",
-  },
-];
-
-export type CapabilityArea = {
+export interface CapabilityAreaCard {
   id: string;
   title: string;
   description: string;
-  mustBeValidated: string;
-  accountableFunction: string;
   image: string;
   alt: string;
   icon: string;
-  colSpan: 2 | 3;
-};
+  href?: string;
+  pill?: string;
+  gridClass: string;
+  isNoteCard?: boolean;
+}
 
-export const CAPABILITY_AREAS: CapabilityArea[] = [
+export const CAPABILITY_CARDS: CapabilityAreaCard[] = [
   {
     id: "cloud",
     title: "Cloud",
-    description:
-      "Reusable deployment foundations, monitoring and environment patterns.",
-    mustBeValidated:
-      "Approved cloud posture, residency, contracts, tenancy, backup and restore evidence",
-    accountableFunction: "Engineering + Security",
-    image: `${IMG_BASE}/capability-cloud.webp`,
-    alt: "Server racks in a data center",
-    icon: `${IMG_BASE}/icon-capability-cloud.svg`,
-    colSpan: 2,
+    description: "Environments, resilience and portability",
+    image: "/images/technology-leverage/cap-01-cloud.webp",
+    alt: "Cloud infrastructure environment",
+    icon: "/images/technology-leverage/icon-cap-01-cloud.svg",
+    href: "#explorer",
+    pill: "Published principle",
+    gridClass: "lg:col-span-2",
   },
   {
     id: "ai",
     title: "AI",
-    description:
-      "Governed assistance for evidence-linked research and operations.",
-    mustBeValidated:
-      "Training and data rights, evaluation, model risk, human accountability",
-    accountableFunction: "AI / Product Risk",
-    image: `${IMG_BASE}/capability-ai.webp`,
-    alt: "Abstract visualization of a neural network",
-    icon: `${IMG_BASE}/icon-capability-ai.svg`,
-    colSpan: 2,
+    description: "Governed assistance with human oversight",
+    image: "/images/technology-leverage/cap-02-ai.webp",
+    alt: "Governed AI systems with human oversight",
+    icon: "/images/technology-leverage/icon-cap-02-ai.svg",
+    href: "#explorer",
+    pill: "Published principle",
+    gridClass: "lg:row-span-2",
   },
   {
     id: "cybersecurity",
     title: "Cybersecurity",
-    description: "A common control library and security architecture.",
-    mustBeValidated:
-      "Control evidence, threat modeling, response and access reviews",
-    accountableFunction: "Security / Legal",
-    image: `${IMG_BASE}/capability-cybersecurity.webp`,
-    alt: "Security monitoring on screens",
-    icon: `${IMG_BASE}/icon-capability-cybersecurity.svg`,
-    colSpan: 2,
+    description: "Isolation, least privilege, reviews",
+    image: "/images/technology-leverage/cap-03-cybersecurity.webp",
+    alt: "Cybersecurity operations and access isolation",
+    icon: "/images/technology-leverage/icon-cap-03-cybersecurity.svg",
+    href: "#explorer",
+    pill: "Published principle",
+    gridClass: "",
   },
   {
     id: "identity",
     title: "Identity",
-    description: "Authentication and authorization architecture.",
-    mustBeValidated:
-      "Tenant boundaries, lifecycle, privileged access, auditability",
-    accountableFunction: "Identity / Security",
-    image: `${IMG_BASE}/capability-identity.webp`,
-    alt: "Person using a secure device",
-    icon: `${IMG_BASE}/icon-capability-identity.svg`,
-    colSpan: 3,
+    description: "Authentication, authorization, tenancy",
+    image: "/images/technology-leverage/cap-04-identity.webp",
+    alt: "Identity and tenancy isolation controls",
+    icon: "/images/technology-leverage/icon-cap-04-identity.svg",
+    href: "#explorer",
+    pill: "Published principle",
+    gridClass: "",
   },
   {
-    id: "developer-infrastructure",
-    title: "Developer infrastructure",
-    description: "Build and release templates and interoperable tooling.",
-    mustBeValidated:
-      "API and version contract, security review, service-level evidence, rollback",
-    accountableFunction: "Platform Engineering",
-    image: `${IMG_BASE}/capability-devtools.webp`,
-    alt: "Source code on a monitor",
-    icon: `${IMG_BASE}/icon-capability-devtools.svg`,
-    colSpan: 3,
+    id: "developer",
+    title: "Developer\ninfrastructure",
+    description: "APIs, pipelines, tests, documentation",
+    image: "/images/technology-leverage/cap-05-developer.webp",
+    alt: "Developer pipelines, APIs and testing infrastructure",
+    icon: "/images/technology-leverage/icon-cap-05-developer.svg",
+    href: "#explorer",
+    pill: "Published principle",
+    gridClass: "",
+  },
+  {
+    id: "enterprise",
+    title: "Plus: enterprise\nsoftware",
+    description:
+      "Wider Zoiko enterprise software, when strategically appropriate. No brand list is published until verified.",
+    image: "/images/technology-leverage/cap-06-enterprise.webp",
+    alt: "Enterprise software suite environment",
+    icon: "/images/technology-leverage/icon-cap-06-enterprise.svg",
+    gridClass: "",
+    isNoteCard: true,
   },
 ];
 
-export const ENTERPRISE_SOFTWARE_TAGS = [
-  "Vendor & license validation",
-  "Integration feasibility",
-  "Support ownership",
-  "Accountable: Portfolio Operations",
-];
-
-export type MechanicsStep = {
-  number: string;
+export interface MechanicsStep {
+  num: string;
   title: string;
-  subtitle: string;
-};
+  description: string;
+}
 
 export const MECHANICS_STEPS: MechanicsStep[] = [
-  { number: "01", title: "Reuse", subtitle: "Identify a capability" },
-  { number: "02", title: "Evaluate", subtitle: "Fit, rights, risk" },
-  { number: "03", title: "Approve", subtitle: "Accountable sign-off" },
-  { number: "04", title: "Operate", subtitle: "Run with owners" },
-  { number: "05", title: "Monitor", subtitle: "Evidence & expiry" },
+  {
+    num: "01",
+    title: "Reuse",
+    description: "Spot a capability that could help.",
+  },
+  {
+    num: "02",
+    title: "Evaluate",
+    description: "Test fit, risk and real value.",
+  },
+  {
+    num: "03",
+    title: "Approve",
+    description: "Accountable owners sign off.",
+  },
+  {
+    num: "04",
+    title: "Operate",
+    description: "Run it inside agreed boundaries.",
+  },
+  {
+    num: "05",
+    title: "Monitor",
+    description: "Review, and roll back if needed.",
+  },
 ];
 
-export const MECHANICS_HIGHLIGHTS = [
-  {
-    eyebrow: "Evaluate",
-    caption: "Teams test fit before relying on it",
-    image: `${IMG_BASE}/mechanics-evaluate.webp`,
+export const CENTER_VS_LOCAL = {
+  center: {
+    badge: "The center may standardize",
+    image: "/images/technology-leverage/center-skyline.webp",
+    alt: "A city skyline at night in black and white",
+    items: [
+      "Security and identity baselines",
+      "Architecture principles",
+      "AI governance rules",
+      "Evaluation and approval gates",
+    ],
   },
-  {
-    eyebrow: "Approve",
-    caption: "Sign-off sits with accountable owners",
-    image: `${IMG_BASE}/mechanics-approve.webp`,
+  local: {
+    badge: "The operating business keeps",
+    image: "/images/technology-leverage/local-team.webp",
+    alt: "A team talking around a shared desk in a busy office",
+    items: [
+      "Product decisions",
+      "Customer relationships",
+      "Day-to-day execution",
+      "The choice to adopt or not",
+    ],
   },
-  {
-    eyebrow: "Monitor",
-    caption: "Evidence is checked and can expire",
-    image: `${IMG_BASE}/mechanics-monitor.webp`,
-  },
-];
-
-export type DecisionRow = {
-  decision: string;
-  holding: string;
-  operating: string;
-  boundary: string;
 };
 
-export const DECISION_ROWS: DecisionRow[] = [
-  {
-    decision: "Architecture\nstandard",
-    holding: "May define a\ncommon baseline",
-    operating: "Selects implementation\nwithin approved risk\nbounds",
-    boundary: "invisible requirement to\nadopt a specific tool",
-  },
-  {
-    decision: "Product &\nmarket",
-    holding: "Reviews strategic\nalignment",
-    operating: "Owns category and\ncustomer execution",
-    boundary: "central claim for local\nfunctionality without\nevidence",
-  },
-  {
-    decision: "Security\nminimum",
-    holding: "Sets proportionate\nrequired controls",
-    operating: "Implements controls\nand reports exceptions",
-    boundary: "inherited certification\nclaim",
-  },
-  {
-    decision: "Data & AI",
-    holding: "Defines governance\nand evidence\nrequirements",
-    operating: "Owns use-case data\nrights and output\nreview",
-    boundary: "cross-tenant data access\nby default",
-  },
-  {
-    decision: "Commercial &\nvendor",
-    holding: "Sets an approved\ncontract framework",
-    operating: "Evaluates operational\nand financial fit",
-    boundary: "guarantee of favorable\nterms or savings",
-  },
-];
-
-export type StripPanel = {
-  eyebrow: string;
-  caption: string;
-  image: string;
-  wide?: boolean;
-};
-
-export const PHOTO_STRIP_1: StripPanel[] = [
-  {
-    eyebrow: "FOUNDATIONS",
-    caption: "Proven building blocks",
-    image: `${IMG_BASE}/strip1-01-foundations.webp`,
-    wide: true,
-  },
-  {
-    eyebrow: "IDENTITY",
-    caption: "Clear boundaries",
-    image: `${IMG_BASE}/strip1-02-identity.webp`,
-  },
-  {
-    eyebrow: "BUILD",
-    caption: "Shared tooling",
-    image: `${IMG_BASE}/strip1-03-build.webp`,
-  },
-  {
-    eyebrow: "AUTONOMY",
-    caption: "Teams own the product",
-    image: `${IMG_BASE}/strip1-04-autonomy.webp`,
-    wide: true,
-  },
-];
-
-export type DeepDiveTab = {
+export interface ExplorerTabItem {
   id: string;
+  num: string;
   tabLabel: string;
-  tabIcon: string;
-  image: string;
-  imageCaption: string;
+  pill: string;
   heading: string;
-  description: string;
-  items: { title: string; body: string }[];
-  notice: string;
-};
+  image: string;
+  alt: string;
+  bullets: string[];
+  boundaryNotice: string;
+}
 
-export const DEEP_DIVE_TABS: DeepDiveTab[] = [
+export const EXPLORER_TABS: ExplorerTabItem[] = [
   {
-    id: "cloud-platform",
+    id: "cloud",
+    num: "01",
     tabLabel: "Cloud & platform",
-    tabIcon: `${IMG_BASE}/icon-tab-cloud.svg`,
-    image: `${IMG_BASE}/deepdive-cloud.webp`,
-    imageCaption: "Cloud & platform",
+    pill: "Proposed pattern",
     heading: "Cloud and platform foundations",
-    description:
-      "Shared patterns for environments and resilience could shorten the path from idea to dependable service — if architecture and contracts support it.",
-    items: [
-      {
-        title: "Environments",
-        body: "Consistent build, test and production separation",
-      },
-      {
-        title: "Resilience",
-        body: "Backup and restore patterns, tested before claimed",
-      },
-      {
-        title: "Portability",
-        body: "Qualified by architecture and contract — never assumed",
-      },
-      {
-        title: "Observability",
-        body: "Monitoring and logs owned by the operating team",
-      },
+    image: "/images/technology-leverage/explorer-cloud.webp",
+    alt: "Mist drifting over a dark forested mountainside",
+    bullets: [
+      "Separate environments for build, test and live",
+      "Resilience planned in, not bolted on",
+      "Portability where contracts and architecture allow",
+      "Observability: see what’s happening",
     ],
-    notice:
-      "Proposed patterns only. No cloud provider, region, uptime figure or residency commitment is stated on this page.",
+    boundaryNotice:
+      "No providers, regions, uptime or portability guarantees are claimed.",
   },
   {
-    id: "ai-governed",
+    id: "ai",
+    num: "02",
     tabLabel: "AI & governed assistance",
-    tabIcon: `${IMG_BASE}/icon-tab-ai.svg`,
-    image: `${IMG_BASE}/capability-ai.webp`,
-    imageCaption: "AI & governed assistance",
-    heading: "AI with explicit human oversight",
-    description:
-      "AI capabilities may support internal research and workflow efficiency where data rights, evaluation criteria and human review responsibilities are explicitly agreed.",
-    items: [
-      {
-        title: "Human accountability",
-        body: "Outputs require human review before any market action",
-      },
-      {
-        title: "Data boundaries",
-        body: "No training or sharing across tenants without explicit consent",
-      },
-      {
-        title: "Evaluation baselines",
-        body: "Quality, drift and error patterns tested against use cases",
-      },
-      {
-        title: "Reversible use",
-        body: "Teams retain fallback workflows if an AI model is paused",
-      },
+    pill: "Proposed pattern",
+    heading: "Governed AI with human sign-off",
+    image: "/images/technology-leverage/cap-02-ai.webp",
+    alt: "AI assistance workflow with human review",
+    bullets: [
+      "Human review before external or regulated output",
+      "Scoped prompts, logging and boundary controls",
+      "Clear fallback when model behavior drifts",
+      "Separation from sensitive customer training sets",
     ],
-    notice:
-      "Proposed governance only. No autonomous trading, advisory or unsupervised model deployment is stated on this page.",
+    boundaryNotice:
+      "No autonomous model deployments or live AI accuracy claims are made.",
   },
   {
-    id: "security-identity",
+    id: "security",
+    num: "03",
     tabLabel: "Security & identity",
-    tabIcon: `${IMG_BASE}/icon-tab-security.svg`,
-    image: `${IMG_BASE}/capability-cybersecurity.webp`,
-    imageCaption: "Security & identity",
-    heading: "Proportionate controls & tenant isolation",
-    description:
-      "A common control library and authentication baseline help businesses protect boundaries while keeping auditability and local risk ownership intact.",
-    items: [
-      {
-        title: "Tenant boundaries",
-        body: "Strict logical separation between operating entities",
-      },
-      {
-        title: "Control library",
-        body: "Shared templates adapted to local regulatory scope",
-      },
-      {
-        title: "Privileged access",
-        body: "Scoped permissions, logging and periodic access reviews",
-      },
-      {
-        title: "Incident readiness",
-        body: "Clear escalation paths owned per business unit",
-      },
+    pill: "Proposed pattern",
+    heading: "Isolation, least privilege and tenancy",
+    image: "/images/technology-leverage/cap-03-cybersecurity.webp",
+    alt: "Security architecture and isolated environments",
+    bullets: [
+      "Tenant boundaries between operating businesses",
+      "Least-privilege access and auditable authorization",
+      "Independent security review before adoption",
+      "Containment and escalation paths for suspected issues",
     ],
-    notice:
-      "Proposed architecture only. No compliance certification or inherited security status is granted automatically.",
+    boundaryNotice:
+      "No external security certifications or penetration-test results are implied.",
   },
   {
-    id: "developer-infra",
+    id: "developer",
+    num: "04",
     tabLabel: "Developer infrastructure",
-    tabIcon: `${IMG_BASE}/icon-tab-devtools.svg`,
-    image: `${IMG_BASE}/capability-devtools.webp`,
-    imageCaption: "Developer infrastructure",
-    heading: "Interoperable release & build foundations",
-    description:
-      "Optional build pipelines, versioning standards and interface contracts help engineering teams ship reliably without forcing monolithic tooling.",
-    items: [
-      {
-        title: "Release pipelines",
-        body: "Reusable CI/CD templates with documented rollback gates",
-      },
-      {
-        title: "API contracts",
-        body: "Versioned schemas so businesses integrate on clear terms",
-      },
-      {
-        title: "Testing discipline",
-        body: "Automated verification before production changes",
-      },
-      {
-        title: "Exit optionality",
-        body: "No lock-in to internal tooling where local choices win",
-      },
+    pill: "Proposed pattern",
+    heading: "Shared APIs, pipelines and test patterns",
+    image: "/images/technology-leverage/cap-05-developer.webp",
+    alt: "Developer pipelines and API tooling",
+    bullets: [
+      "Consistent release checks and automated test harnesses",
+      "Versioned contracts and clear internal documentation",
+      "Local team discretion over product-facing tooling",
+      "Reversible integration without core lock-in",
     ],
-    notice:
-      "Proposed engineering patterns only. Operating teams remain responsible for release cadence and product stability.",
+    boundaryNotice:
+      "No delivery velocity multiples, SLA numbers or live endpoints are claimed.",
   },
   {
     id: "data-rights",
+    num: "05",
     tabLabel: "Data rights",
-    tabIcon: `${IMG_BASE}/icon-tab-data-rights.svg`,
-    image: `${IMG_BASE}/strip2-04-interoperability.webp`,
-    imageCaption: "Data rights",
-    heading: "Explicit data stewardship & contracts",
-    description:
-      "Interoperability depends on knowing who owns data, what licensing restricts, and which uses are permitted across legal entities.",
-    items: [
-      {
-        title: "Clear ownership",
-        body: "Customer and product data stays scoped to each business",
-      },
-      {
-        title: "Licensing checks",
-        body: "Third-party feed and software rights verified upfront",
-      },
-      {
-        title: "No default pooling",
-        body: "No automatic cross-portfolio data mixing",
-      },
-      {
-        title: "Audit trails",
-        body: "Documented lineage, access scope and retention limits",
-      },
+    pill: "Proposed pattern",
+    heading: "Ownership, tenancy and lawful use",
+    image: "/images/technology-leverage/cap-04-identity.webp",
+    alt: "Data governance and access boundaries",
+    bullets: [
+      "Operating businesses retain ownership of customer data",
+      "Cross-portfolio reuse requires explicit legal basis",
+      "Dated, signed-off evidence before reporting metrics",
+      "Automatic withdrawal when source evidence expires",
     ],
-    notice:
-      "Proposed framework only. Any data sharing requires separate legal, licensing and privacy sign-off.",
+    boundaryNotice:
+      "No cross-business data pooling or unapproved commercial analytics are assumed.",
   },
 ];
 
-export type AdoptionGate = {
-  number: string;
+export interface AdoptionGate {
+  num: string;
   title: string;
   description: string;
-  owner: string;
-  ownerGold?: boolean;
-};
+  gold?: boolean;
+}
 
 export const ADOPTION_GATES: AdoptionGate[] = [
   {
-    number: "1",
+    num: "1",
     title: "Eligibility",
-    description: "Is the business in scope\nand the capability relevant?",
-    owner: "Portfolio Operations",
+    description: "Is the business in scope for this capability?",
   },
   {
-    number: "2",
+    num: "2",
     title: "Fit",
-    description: "Does reuse beat building\nor buying locally?",
-    owner: "Operating business",
-    ownerGold: true,
+    description: "Does it solve a real problem better than the alternatives?",
   },
   {
-    number: "3",
+    num: "3",
     title: "Security review",
-    description: "Controls, isolation and\naccess assessed",
-    owner: "Security",
+    description: "Isolation, access and data handling checked.",
   },
   {
-    number: "4",
+    num: "4",
     title: "Engineering validation",
-    description: "Integration, testing and\nrollback proven",
-    owner: "Platform Engineering",
+    description: "Tested in the business’s own context.",
   },
   {
-    number: "5",
+    num: "5",
     title: "Contracts",
-    description: "Licensing, data terms and\nsupport ownership",
-    owner: "Legal / Procurement",
+    description: "Licenses, terms and responsibilities agreed.",
   },
   {
-    number: "6",
+    num: "6",
     title: "Rollout",
-    description: "Phased, monitored and\nreversible",
-    owner: "Operating business",
-    ownerGold: true,
+    description: "Staged, monitored and reversible.",
+    gold: true,
   },
 ];
 
-export const HYPOTHESES_TO_TEST = [
-  "Less time rebuilding common foundations",
-  "More consistent security baselines",
-  "Faster onboarding to shared tooling",
-  "Clearer ownership of technical risk",
-  "More engineering time on the product",
+export const EVIDENCE_HYPOTHESES: string[] = [
+  "Less duplicated engineering effort",
+  "Fewer security gaps from inconsistent setups",
+  "Faster, safer onboarding of new tools",
+  "More focus on customers and product",
 ];
 
-export const WHAT_WE_WONT_SAY = [
-  "Percentage cost savings",
-  "Speed or uptime figures",
-  "Return on investment",
-  "Certifications by association",
-  "That any tool is available to all",
+export const EVIDENCE_ANTI_CLAIMS: string[] = [
+  "“Cuts costs by X%”",
+  "“Ships features X times faster”",
+  "“Certified across the portfolio”",
+  "“Available to every business today”",
 ];
 
-export const EVIDENCE_RECORD_ROWS = [
-  { term: "Claim status", detail: "Proposed" },
-  { term: "Source", detail: "Pending" },
-  { term: "Owner", detail: "Unassigned" },
-  { term: "Last checked", detail: "—" },
-  { term: "Expiry", detail: "—" },
-  { term: "Market scope", detail: "Not set" },
-];
-
-export type RiskCard = {
+export interface RiskCardItem {
   title: string;
-  trigger: string;
-  response: string;
-  image: string;
-};
+  description: string;
+  icon: string;
+}
 
-export const RISK_CARDS: RiskCard[] = [
+export const RISK_ROLLBACK_ITEMS: RiskCardItem[] = [
   {
     title: "Outage",
-    trigger: "A shared service becomes unavailable",
-    response: "Fail to a documented fallback; communicate plainly",
-    image: `${IMG_BASE}/risk-01-outage.webp`,
+    description: "Switch to a safe fallback and tell affected teams.",
+    icon: "/images/technology-leverage/icon-risk-01-outage.svg",
   },
   {
     title: "Unapproved system",
-    trigger: "A tool is used without review",
-    response: "Pause use, assess, approve or retire",
-    image: `${IMG_BASE}/risk-02-unapproved.webp`,
+    description: "Stop use until it passes the gates.",
+    icon: "/images/technology-leverage/icon-risk-02-unapproved.svg",
   },
   {
     title: "Stale evidence",
-    trigger: "A control record passes its expiry",
-    response: "Suppress the claim until re-verified",
-    image: `${IMG_BASE}/risk-03-stale.webp`,
+    description: "Withdraw the claim until it’s reverified.",
+    icon: "/images/technology-leverage/icon-risk-03-stale.svg",
   },
   {
     title: "AI output issue",
-    trigger: "An output is wrong or unsupported",
-    response: "Withdraw, correct and review the model",
-    image: `${IMG_BASE}/risk-04-ai-output.webp`,
+    description: "Pause the feature; a person reviews.",
+    icon: "/images/technology-leverage/icon-risk-04-ai.svg",
   },
   {
-    title: "Breach suspicion",
-    trigger: "Possible unauthorized access",
-    response: "Contain, isolate, investigate, notify as required",
-    image: `${IMG_BASE}/risk-05-breach.webp`,
+    title: "Suspected breach",
+    description: "Contain, escalate and follow incident steps.",
+    icon: "/images/technology-leverage/icon-risk-05-breach.svg",
   },
 ];
 
-export const TALVRIN_POINTS = [
-  {
-    text: "Confirmed flagship of Zoiko Markets",
-    icon: `${IMG_BASE}/icon-talvrin-check.svg`,
-  },
-  {
-    text: "Used here as an illustration of the thinking",
-    icon: `${IMG_BASE}/icon-talvrin-check.svg`,
-  },
-  {
-    text: "No claim that any shared system is deployed at Talvrin",
-    icon: `${IMG_BASE}/icon-talvrin-ban.svg`,
-  },
-  {
-    text: "No performance, ownership or technical details are stated",
-    icon: `${IMG_BASE}/icon-talvrin-ban.svg`,
-  },
-];
+export interface TlFaqItem {
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+}
 
-export const PHOTO_STRIP_2: StripPanel[] = [
+export const TL_FAQ_ITEMS: TlFaqItem[] = [
   {
-    eyebrow: "MARKETS",
-    caption: "Specialist focus",
-    image: `${IMG_BASE}/strip2-01-markets.webp`,
-    wide: true,
-  },
-  {
-    eyebrow: "GOVERNED AI",
-    caption: "Human accountability",
-    image: `${IMG_BASE}/strip2-02-governed-ai.webp`,
-  },
-  {
-    eyebrow: "SECURITY",
-    caption: "Proportionate controls",
-    image: `${IMG_BASE}/strip2-03-security.webp`,
-  },
-  {
-    eyebrow: "INTEROPERABILITY",
-    caption: "With clear data rights",
-    image: `${IMG_BASE}/strip2-04-interoperability.webp`,
-    wide: true,
-  },
-];
-
-export const FAQS = [
-  {
-    question: "What exactly is shared?",
+    question: "What is shared?",
     answer:
-      "Capability categories — cloud, AI, cybersecurity, identity, developer infrastructure and some enterprise software — may be reused where strategically appropriate. This page doesn’t list specific live services.",
+      "Potentially, capabilities in cloud, AI, cybersecurity, identity, developer infrastructure and enterprise software, each only after evaluation.",
     defaultOpen: true,
   },
   {
-    question: "Is adoption mandatory?",
+    question: "Is it mandatory?",
     answer:
-      "No. Reuse is optional and evaluated case by case. An operating business may decide not to adopt a shared capability if building or procuring locally better serves its product and market.",
-    defaultOpen: false,
+      "No. Adoption is optional and decided case by case through six gates.",
+    defaultOpen: true,
   },
   {
-    question: "Who owns the data and the product?",
+    question: "Who owns the product?",
     answer:
-      "Each operating business retains product, customer and execution ownership as well as use-case data rights. There is no default cross-tenant pooling across the portfolio.",
-    defaultOpen: false,
+      "The operating business keeps product decisions, customer relationships, day-to-day execution and the choice to adopt or decline shared capabilities.",
   },
   {
     question: "Is it secure?",
     answer:
-      "Every capability requires proportionate security controls, tenant isolation assessment and explicit evidence review before relying on it. No capability inherits a certification by association.",
-    defaultOpen: false,
+      "Every candidate capability must pass security review for isolation, least-privilege access and data handling before any rollout, with rollback procedures built in.",
   },
   {
     question: "Does Zoiko use AI here?",
     answer:
-      "Where AI assistance is explored, training and data rights, model evaluation, fallback handling and human accountability are assessed per use case. Unverified claims are never shown as live.",
-    defaultOpen: false,
+      "Only as governed assistance with human oversight; if an AI output issue occurs, the feature is paused for person-led review.",
   },
   {
-    question: "Is this a regulated service?",
+    question: "Is any of this regulated financial activity?",
     answer:
-      "Zoiko Markets is a specialist strategic holding company — not a broker-dealer, investment adviser, exchange, custodian or securities execution service.",
-    defaultOpen: false,
+      "No. Zoiko Markets is a specialist strategic holding company, not a broker-dealer, investment adviser, exchange, custodian or securities execution service.",
   },
 ];
 
-export type RelatedDestination = {
+export interface RelatedDestination {
   eyebrow: string;
   title: string;
-  href: string | null;
+  subtitle: string;
   image: string;
-  unpublished?: boolean;
-};
+  alt: string;
+  href?: string;
+  inPrep?: boolean;
+}
 
 export const RELATED_DESTINATIONS: RelatedDestination[] = [
   {
-    eyebrow: "Value creation · 02 · Not yet\npublished",
+    eyebrow: "Value Creation · 02",
     title: "Shared Strategic\nInfrastructure",
-    href: null,
-    image: `${IMG_BASE}/related-01-shared-infra.webp`,
-    unpublished: true,
+    subtitle: "Capabilities built once, shared where they fit",
+    image: "/images/technology-leverage/related-01-shared-infra.webp",
+    alt: "Shared Strategic Infrastructure",
+    href: "/shared-strategic-infrastructure",
   },
   {
-    eyebrow: "Value creation · 01",
+    eyebrow: "Value Creation · 01",
     title: "Capital Allocation",
-    href: "/our-approach-overview#capital-allocation",
-    image: `${IMG_BASE}/related-02-capital-allocation.webp`,
+    subtitle: "Three decision lenses",
+    image: "/images/technology-leverage/related-02-capital-allocation.webp",
+    alt: "Capital Allocation",
+    href: "/capital-allocation",
   },
   {
-    eyebrow: "Active ownership · 04",
+    eyebrow: "Active Ownership",
+    title: "Portfolio Stewardship",
+    subtitle: "Long-term care of each business",
+    image: "/images/technology-leverage/related-03-stewardship.webp",
+    alt: "Portfolio Stewardship",
+    href: "/our-approach-active-ownership-operating-autonomy",
+  },
+  {
+    eyebrow: "Active Ownership",
     title: "Operating Autonomy",
-    href: "/our-approach-overview#operating-autonomy",
-    image: `${IMG_BASE}/related-03-operating-autonomy.webp`,
-  },
-  {
-    eyebrow: "Value creation · 04",
-    title: "Enterprise Value Creation",
-    href: "/value-creation",
-    image: `${IMG_BASE}/related-04-value-creation.webp`,
+    subtitle: "Page in preparation",
+    image: "/images/technology-leverage/related-04-autonomy.webp",
+    alt: "Operating Autonomy in preparation",
+    inPrep: true,
   },
 ];
 
-export const PUBLICATION_RECORD = [
-  { term: "Document", detail: "ZM-OA-VC-03" },
-  { term: "Route", detail: "Pending registry approval" },
-  { term: "Claims review", detail: "Pending" },
-  { term: "Status", detail: "Prepared for approval — not live" },
+export interface LedgerCell {
+  term: string;
+  detail: string;
+  isStatusPill?: boolean;
+}
+
+export const PUBLISHING_LEDGER_CELLS: LedgerCell[] = [
+  {
+    term: "Status",
+    detail: "Prepared for approval, not live",
+    isStatusPill: true,
+  },
+  {
+    term: "Claim owner",
+    detail: "Corporate Product (to\nbe confirmed)",
+  },
+  {
+    term: "Source",
+    detail: "Zoiko Markets About\nUs",
+  },
+  {
+    term: "Verified live items",
+    detail: "None yet",
+  },
 ];

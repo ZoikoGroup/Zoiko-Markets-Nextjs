@@ -1,55 +1,52 @@
 import type { Metadata } from "next";
 import {
-  HeroSection,
-  DirectAnswerSection,
-  ClaimKeySection,
+  AdoptionPathSection,
   CapabilitiesGridSection,
+  CapabilityExplorerSection,
+  CenterVsLocalSection,
+  ChooseYourLensSection,
   MechanicsSection,
-  DecisionRightsSection,
-  PhotoStripSection,
-  DeepDivesSection,
-  AdoptionGatesSection,
-  HypothesesSection,
-  RiskSection,
-  TalvrinSection,
-  FaqSection,
-  ContinueAndPublicationSection,
-  PHOTO_STRIP_1,
-  PHOTO_STRIP_2,
+  PublishingLedgerSection,
+  RelatedDestinationsSection,
+  RiskRollbackSection,
+  TlCtaSection,
+  TlFaqSection,
+  TlHeroSection,
+  TlTalvrinSection,
+  ValueEvidenceSection,
 } from "@/components/technology-leverage";
 
 export const metadata: Metadata = {
   title: "Technology Leverage | Our Approach | Zoiko Markets",
   description:
-    "How Zoiko Markets selectively evaluates and reuses shared group capabilities across cloud, AI, cybersecurity, identity, developer infrastructure and enterprise software.",
+    "Shared technology can help specialist market businesses move with more focus—when reuse creates measurable value and the right controls are in place.",
 };
 
 export default function TechnologyLeveragePage() {
   return (
     <div
       data-page="technology-leverage"
-      className="min-h-screen bg-[#F7F8F3] text-[#1F2925]"
+      className="min-h-screen bg-white text-[#1D1722]"
     >
       <style>
         {
-          "body:has([data-page='technology-leverage']) > header { border-bottom-width: 1px; border-bottom-color: #DCDED9; }"
+          "body:has([data-page='technology-leverage']) > header { border-bottom-width: 1px; border-bottom-color: #E7E1E9; }"
         }
       </style>
-      <HeroSection />
-      <DirectAnswerSection />
-      <ClaimKeySection />
+      <TlHeroSection />
+      <ChooseYourLensSection />
       <CapabilitiesGridSection />
       <MechanicsSection />
-      <DecisionRightsSection />
-      <PhotoStripSection panels={PHOTO_STRIP_1} />
-      <DeepDivesSection />
-      <AdoptionGatesSection />
-      <HypothesesSection />
-      <RiskSection />
-      <TalvrinSection />
-      <PhotoStripSection panels={PHOTO_STRIP_2} />
-      <FaqSection />
-      <ContinueAndPublicationSection />
+      <CenterVsLocalSection />
+      <CapabilityExplorerSection />
+      <AdoptionPathSection />
+      <ValueEvidenceSection />
+      <RiskRollbackSection />
+      <TlTalvrinSection />
+      <TlCtaSection />
+      <TlFaqSection />
+      <RelatedDestinationsSection />
+      <PublishingLedgerSection />
     </div>
   );
 }
