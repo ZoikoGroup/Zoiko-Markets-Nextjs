@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { IMG_BASE } from "./data";
 
-export function SectionContainer({
+export function TlContainer({
   children,
   className,
 }: {
@@ -13,7 +12,7 @@ export function SectionContainer({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[1240px] px-5 sm:px-8",
+        "mx-auto w-full max-w-[1280px] px-5 sm:px-[40px]",
         className
       )}
     >
@@ -22,35 +21,50 @@ export function SectionContainer({
   );
 }
 
-export function Eyebrow({
+export function TlEyebrow({
   children,
   tone = "gold",
+  centered = false,
   className,
 }: {
   children: ReactNode;
-  tone?: "gold" | "lightGold" | "plum";
+  tone?: "gold" | "straw";
+  centered?: boolean;
   className?: string;
 }) {
-  const colorClass = {
-    gold: "text-[#8A6E35]",
-    lightGold: "text-[#B4965A]",
-    plum: "text-[#34243D]",
-  }[tone];
+  const textColor = tone === "straw" ? "text-[#D7C08F]" : "text-[#7A6230]";
 
   return (
-    <p
+    <div
       className={cn(
-        "text-[11.5px] font-semibold uppercase tracking-[0.18em]",
-        colorClass,
+        "flex items-center gap-[10px]",
+        centered ? "justify-center" : "",
         className
       )}
     >
-      {children}
-    </p>
+      <span
+        aria-hidden="true"
+        className="h-[2px] w-[28px] shrink-0 rounded-[2px] bg-[#B4965A]"
+      />
+      <span
+        className={cn(
+          "text-[13px] font-semibold uppercase leading-[1.6] tracking-[0.14em]",
+          textColor
+        )}
+      >
+        {children}
+      </span>
+      {centered && (
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-[28px] shrink-0 rounded-[2px] bg-[#B4965A]"
+        />
+      )}
+    </div>
   );
 }
 
-export function SvgIcon({
+export function TlSvgIcon({
   src,
   size = 18,
   className,
@@ -71,109 +85,72 @@ export function SvgIcon({
   );
 }
 
-export type ClaimStatus =
+export type TlPillTone =
   | "published"
-  | "proposed"
+  | "proposed-white"
+  | "proposed-janna"
   | "verified"
-  | "withdrawn"
-  | "principle";
+  | "gray";
 
-export function StatusPill({
-  status,
-  darkSurface = false,
+const TL_PILL_STYLES: Record<
+  TlPillTone,
+  { wrap: string; dot: string; text: string }
+> = {
+  published: {
+    wrap: "border-[#D9D1EF] bg-white",
+    dot: "bg-[#4A3A78]",
+    text: "text-[#4A3A78]",
+  },
+  "proposed-white": {
+    wrap: "border-[#E9DBB9] bg-white",
+    dot: "bg-[#6E5524]",
+    text: "text-[#6E5524]",
+  },
+  "proposed-janna": {
+    wrap: "border-[#E9DBB9] bg-[#F5ECD9]",
+    dot: "bg-[#6E5524]",
+    text: "text-[#6E5524]",
+  },
+  verified: {
+    wrap: "border-[#C5E5D2] bg-white",
+    dot: "bg-[#1F6A43]",
+    text: "text-[#1F6A43]",
+  },
+  gray: {
+    wrap: "border-[#DCDBE0] bg-[#ECECEE]",
+    dot: "border-2 border-[#4F4C55] bg-transparent",
+    text: "text-[#4F4C55]",
+  },
+};
+
+export function TlStatusPill({
+  label,
+  tone,
   className,
 }: {
-  status: ClaimStatus;
-  darkSurface?: boolean;
+  label: string;
+  tone: TlPillTone;
   className?: string;
 }) {
-  const config = {
-    published: {
-      label: "Published principle",
-      box: "bg-[#F1ECF3] border-[#34243D] text-[#34243D]",
-      dot: "bg-[#34243D]",
-    },
-    principle: {
-      label: "Principle",
-      box: "bg-[#F7F8F3]/[0.94] border-[#34243D] text-[#34243D]",
-      dot: "bg-[#34243D]",
-    },
-    proposed: {
-      label: "Proposed pattern",
-      box: darkSurface
-        ? "bg-[#F0C98A]/[0.08] border-[#F0C98A] text-[#F0C98A]"
-        : "bg-[#FCF2E2] border-[#7A4B12] text-[#7A4B12]",
-      dot: darkSurface ? "bg-[#F0C98A]" : "bg-[#7A4B12]",
-    },
-    verified: {
-      label: "Verified live",
-      box: "bg-[#EAF3EC] border-[#2F5A3F] text-[#2F5A3F]",
-      dot: "bg-[#2F5A3F]",
-    },
-    withdrawn: {
-      label: "Withdrawn",
-      box: "bg-[#F8EAEA] border-[#8A2E2E] text-[#8A2E2E]",
-      dot: "bg-[#8A2E2E]",
-    },
-  }[status];
-
+  const s = TL_PILL_STYLES[tone];
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-[7px] rounded-full border px-[11px] py-[5.5px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.14em]",
-        config.box,
+        "inline-flex w-fit items-center gap-[7px] rounded-full border px-[12px] py-[5px] text-[12.5px] font-semibold leading-[1.3] tracking-[0.01em]",
+        s.wrap,
+        s.text,
         className
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("h-[6px] w-[6px] shrink-0 rounded-[3px]", config.dot)}
+        className={cn(
+          "shrink-0 rounded-full",
+          tone === "gray" ? "h-[8px] w-[8px]" : "h-[7px] w-[7px]",
+          s.dot
+        )}
       />
-      {config.label}
+      <span>{label}</span>
     </span>
-  );
-}
-
-export function CreamCallout({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-start gap-[10px] border-l-[3px] border-[#B4965A] bg-[#FBF6EC] px-[14px] py-[12px]",
-        className
-      )}
-    >
-      <div className="pt-[1px]">
-        <SvgIcon src={`${IMG_BASE}/icon-callout-info.svg`} size={17} />
-      </div>
-      <p className="text-[13.5px] leading-[20.92px] text-[#5B4A2A]">{children}</p>
-    </div>
-  );
-}
-
-export function DarkGoldCallout({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-start gap-[10px] border-l-[3px] border-[#B4965A] bg-[#B4965A]/[0.09] px-[14px] py-[12px]",
-        className
-      )}
-    >
-      <div className="pt-[1px]">
-        <SvgIcon src={`${IMG_BASE}/icon-callout-dark-info.svg`} size={17} />
-      </div>
-      <p className="text-[13.5px] leading-[20.93px] text-[#E6D8BC]">{children}</p>
-    </div>
   );
 }
