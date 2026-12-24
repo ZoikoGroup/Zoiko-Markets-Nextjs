@@ -1,30 +1,31 @@
 export {
-  FourFoundationsBar,
   HeroSection,
+  OnThisPageNavSection,
 } from "./HeroAndFoundationsSections";
 export {
-  RolesAndResponsibilitiesSection,
-  ScopeAndAvailabilitySection,
-  ValueChainSection,
+  CanalBridgeSplitSection,
+  SevenStepsSection,
+  FiveRolesSection,
 } from "./ScopeValueAndRolesSections";
 export {
-  EvidenceLedgerSection,
-  IntegrationSection,
-  PatternsSection,
+  FourWaysPatternsSection,
+  EvidenceRecordSection,
+  OneGatewaySection,
 } from "./PatternsLedgerAndIntegrationSections";
 export {
-  EntitlementChecksSection,
-  ExceptionsAndRecoverySection,
-  TransactionStatusSemanticsSection,
+  SevenChecksSection,
+  WorkflowFailsSection,
+  SevenMomentsSection,
 } from "./ChecksExceptionsSemanticsSections";
 export {
-  DesignPrinciplesSection,
-  GovernanceBoundariesSection,
-  ReconciliationAndRecordsSection,
+  TwoRecordsSection,
+  WhatWeDoNotDoSection,
+  ProtectedByDesignSection,
 } from "./ReconciliationGovernanceAndPrinciplesSections";
 export {
-  AdoptionAndMandateSection,
-  DirectAnswersSection,
-  PartnerPathwaysBanner,
+  InPlaceFirstSection,
+  WhyPortfolioSection,
+  WorkingTogetherSection,
+  QuestionsSection,
   RelatedFocusAreasSection,
 } from "./AdoptionPathwaysFaqAndRelatedSections";

@@ -1,222 +1,287 @@
 "use client";
 
+import React, { useState } from "react";
 import Image from "next/image";
-import { useState } from "react";
-import { ENTITLEMENT_CHECKS, EXCEPTIONS, STATUS_SEMANTICS } from "./data";
-import { CheckTickIcon, ExceptionIcon } from "./icons";
-import { SectionHeader } from "./ui";
+import {
+  ENTITLEMENT_CHECK_FIELDS,
+  ENTITLEMENT_SCENARIOS,
+  FAILURE_PROBLEMS,
+  MOMENT_STAGES,
+} from "./data";
+import {
+  EntitlementStatusIcon,
+  FailureProblemIcon,
+  InfoCircleIcon,
+  MomentsAlertIcon,
+} from "./icons";
 
-export function EntitlementChecksSection() {
-  const [checkedState, setCheckedState] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(ENTITLEMENT_CHECKS.map((item) => [item.id, true]))
-  );
-
-  const failedChecks = ENTITLEMENT_CHECKS.filter((item) => !checkedState[item.id]);
-  const allPass = failedChecks.length === 0;
-
-  const toggle = (id: string) => {
-    setCheckedState((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+export function SevenChecksSection() {
+  const [scenarioId, setScenarioId] = useState<string>("all-match");
+  const activeScenario =
+    ENTITLEMENT_SCENARIOS.find((s) => s.id === scenarioId) ??
+    ENTITLEMENT_SCENARIOS[0];
 
   return (
-    <section className="bg-[#F7F8F3] border-b-[0.8px] border-[#DCDED9] py-[50px]">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="§ 09"
-          label="Identity, permissions and entitlements"
-          dots={["#34243D"]}
-          title="Seven independent checks"
-          lead="Try it: untick any check. One failure blocks the action — passing the others doesn’t compensate."
+    <section className="relative flex w-full items-center overflow-hidden bg-[#08111F] px-[20px] py-[64px] lg:min-h-[1028px] lg:px-[60px] lg:py-[88px]">
+      <div className="pointer-events-none absolute top-0 left-0 h-[360px] w-full lg:h-full lg:w-[58%]">
+        <Image
+          src="/images/transaction-enablement-infrastructure/checks-bg.webp"
+          alt="A person standing before tall bars of blue and red light"
+          fill
+          sizes="(max-width: 1024px) 100vw, 835px"
+          className="object-cover"
         />
+      </div>
 
-        <div className="pt-[42px] grid grid-cols-1 lg:grid-cols-[743.59px_400.4px] gap-[32px] items-start">
-          {/* Left interactive checklist */}
-          <div className="grid grid-cols-1 gap-[8px]">
-            {ENTITLEMENT_CHECKS.map((check) => {
-              const isPassed = checkedState[check.id];
+      <div className="relative z-10 w-full">
+        <div className="ml-auto flex max-w-[760px] flex-col gap-[17.2px] bg-[#F7F8F3] px-[28px] py-[36px] sm:px-[48px] sm:py-[44px]">
+          <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-[#34243D] sm:text-[46px] sm:leading-[51.52px] sm:whitespace-pre-line">
+            {"Seven checks, and\nevery one counts"}
+          </h2>
+
+          <p className="text-[17px] font-normal leading-[28px] text-[#4E5854] sm:whitespace-pre-line xl:text-[19px] xl:leading-[30.4px]">
+            {
+              "Passing six is not enough. Choose an example to see which check stops\nit."
+            }
+          </p>
+
+          <div
+            role="group"
+            aria-label="Choose an example"
+            className="flex flex-wrap gap-[12px] pt-[5px]"
+          >
+            {ENTITLEMENT_SCENARIOS.map((sc) => {
+              const isSelected = sc.id === scenarioId;
               return (
                 <button
-                  key={check.id}
+                  key={sc.id}
                   type="button"
-                  role="checkbox"
-                  aria-checked={isPassed}
-                  onClick={() => toggle(check.id)}
-                  className="w-full text-left bg-white border-[0.8px] border-[#DCDED9] px-[18px] py-[14px] grid grid-cols-[20px_1fr_auto] gap-[14px] items-center hover:border-[#B4965A] transition-colors cursor-pointer"
+                  suppressHydrationWarning
+                  onClick={() => setScenarioId(sc.id)}
+                  className={`cursor-pointer rounded-[2px] border border-[#34243D] px-[16px] pt-[8.2px] pb-[9.8px] text-[16px] font-semibold leading-[1.6] transition-colors ${
+                    isSelected
+                      ? "bg-[#34243D] text-white"
+                      : "bg-white text-[#34243D] hover:bg-[#34243D]/5"
+                  }`}
                 >
-                  <span
-                    className={`w-[20px] h-[20px] rounded-[2px] flex items-center justify-center border transition-colors ${
-                      isPassed
-                        ? "bg-[#34243D] border-[#34243D]"
-                        : "bg-white border-[#767676]"
-                    }`}
-                  >
-                    {isPassed && <CheckTickIcon />}
-                  </span>
-
-                  <span>
-                    <span className="block text-[16px] font-medium leading-[26.4px] text-[#1F2925]">
-                      {check.title}
-                    </span>
-                    <span className="block text-[13px] leading-[21.45px] text-[#5F6863]">
-                      {check.description}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`inline-flex items-center px-[8px] py-[3px] text-[10.5px] font-semibold tracking-[0.12em] uppercase border-[0.8px] ${
-                      isPassed
-                        ? "text-[#2F5A3F] border-[#2F5A3F]"
-                        : "text-[#9A3E1C] border-[#9A3E1C] bg-[#FFF8F4]"
-                    }`}
-                  >
-                    {isPassed ? "Pass" : "Fail"}
-                  </span>
+                  {sc.label}
                 </button>
               );
             })}
           </div>
 
-          {/* Right outcome + server rack image */}
-          <div className="flex flex-col gap-[10px]">
-            <div className="bg-[#08111F] p-[28px] min-h-[180.25px]">
-              <p className="pt-[6px] text-[11px] font-semibold tracking-[0.16em] uppercase text-[#B4965A]">
-                Outcome (illustrative)
-              </p>
-              <p
-                className={`pt-[10px] text-[28px] font-medium tracking-[-0.02em] leading-[1.2] ${
-                  allPass ? "text-white" : "text-[#F2B9A0]"
-                }`}
-              >
-                {allPass ? "May proceed" : "Action blocked"}
-              </p>
-              <p className="pt-[10px] text-[14.5px] leading-[23.92px] text-[#C9D0D8]">
-                {allPass
-                  ? "All seven checks pass. Each one was evaluated on its own."
-                  : `Blocked by failing check: ${failedChecks.map((c) => c.title).join(", ")}. Passing the remaining checks does not override a single failure.`}
-              </p>
-            </div>
-
-            <div className="relative w-full h-[399.9px] overflow-hidden bg-[#08111F]">
-              <Image
-                src="/images/transaction-enablement-infrastructure/checks-server.webp"
-                alt="Server rack infrastructure hardware"
-                fill
-                sizes="(max-width: 1024px) 100vw, 400px"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ExceptionsAndRecoverySection() {
-  return (
-    <section className="bg-[#E8EEE7] border-b-[0.8px] border-[#DCDED9] py-[50px]">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="§ 10"
-          label="Exceptions and recovery"
-          dots={["#34243D", "#B4965A", "#8FA597"]}
-          title="When things don’t go to plan"
-          lead="Eight conceptual exception types — each handled explicitly rather than silently."
-        />
-
-        <div className="pt-[42px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[12px]">
-          {EXCEPTIONS.map((item) => (
-            <div
-              key={item.id}
-              className="relative bg-white border-[0.8px] border-[#DCDED9] p-[22px] min-h-[170.45px]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 bottom-0 w-[3px]"
-                style={{ backgroundColor: item.barColor }}
-              />
-              <ExceptionIcon id={item.id} />
-              <h3 className="pt-[12px] text-[17px] font-medium leading-[28.05px] text-[#1F2925]">
-                {item.title}
-              </h3>
-              <p className="pt-[2px] text-[14px] leading-[24px] text-[#5F6863]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function TransactionStatusSemanticsSection() {
-  return (
-    <section
-      id="status-semantics"
-      className="bg-[#08111F] border-b-[0.8px] border-[#08111F] py-[50px]"
-    >
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="§ 11"
-          label="Transaction status semantics"
-          theme="dark"
-          dots={["#8FA597"]}
-          title="Five words that mean five different things"
-          lead="The authorized external party owns final outcomes. A receipt is never proof of settlement."
-        />
-
-        <div className="pt-[42px]">
-          <div className="flex flex-col lg:flex-row lg:items-start gap-[24px] lg:gap-0">
-            {STATUS_SEMANTICS.map((item, idx) => (
-              <div key={item.word} className="flex flex-col lg:flex-row lg:items-start lg:flex-1">
-                <div className="px-0 lg:px-[10px] flex-1">
-                  <p className="text-[32px] xl:text-[38px] font-medium tracking-[-0.035em] leading-[1.15] text-white">
-                    {item.word}
-                  </p>
-                  <p className="pt-[8px] text-[13.5px] leading-[22.27px] text-[#AEB7C2]">
-                    {item.meaning}
-                  </p>
-                  <div className="pt-[10px]">
-                    <span className="inline-block px-[7.8px] py-[3.8px] border-[0.8px] border-[#B4965A]/50 text-[10.5px] font-semibold tracking-[0.12em] uppercase text-[#B4965A]">
-                      {item.badge}
+          {/* 2-Column 7 Checks Grid */}
+          <ul className="grid grid-cols-1 gap-x-[32px] pt-[4.8px] sm:grid-cols-2">
+            {ENTITLEMENT_CHECK_FIELDS.map((field) => {
+              const result = activeScenario.results[field.id];
+              const passes = result === "Passes";
+              return (
+                <li
+                  key={field.id}
+                  className="flex items-center gap-[10px] border-b border-[#C9CEC4] py-[12px]"
+                >
+                  <EntitlementStatusIcon passes={passes} />
+                  <div className="flex flex-1 flex-col pl-[4px]">
+                    <span className="text-[17px] font-semibold leading-[1.3] text-[#1F2925]">
+                      {field.label}
+                    </span>
+                    <span className="text-[15px] font-normal leading-[1.35] text-[#4E5854]">
+                      {field.hint}
                     </span>
                   </div>
-                </div>
-
-                {idx < STATUS_SEMANTICS.length - 1 && (
-                  <div
-                    aria-hidden="true"
-                    className="hidden lg:block px-[6px] pt-[2px] text-[40px] font-light leading-none text-[#B4965A] select-none"
+                  <span
+                    className={`w-[52px] text-right text-[15px] font-semibold leading-[1.6] ${
+                      passes ? "text-[#176447]" : "text-[#8A2F2F]"
+                    }`}
                   >
-                    ≠
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                    {result}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
 
-          <div className="mt-[30px] border-[0.8px] border-[#B4965A]/50 px-[20px] py-[18px] flex items-center gap-[12px]">
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              className="w-5 h-5 shrink-0"
-              aria-hidden="true"
-            >
-              <circle cx="10" cy="10" r="7.5" stroke="#B4965A" strokeWidth="1.33333" />
-              <path
-                d="M10 9.16602V13.3327M10 6.66602H10.0083"
-                stroke="#B4965A"
-                strokeWidth="1.33333"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <p className="text-[15px] leading-[24.75px] text-[#E8D9B5]">
-              Each status is recorded separately. Showing one never implies the
-              next.
+          <div
+            role="status"
+            className="bg-[#34243D] px-[20px] pt-[19.8px] pb-[16.1px]"
+          >
+            <p className="text-[15.5px] font-normal leading-[24px] text-white lg:whitespace-pre-line xl:text-[18px] xl:leading-[26.09px]">
+              {activeScenario.statusSummary}
             </p>
           </div>
+
+          <div className="flex items-start gap-[10px] pt-[3px]">
+            <span className="mt-[2.5px] shrink-0">
+              <InfoCircleIcon stroke="#4E5854" />
+            </span>
+            <p className="text-[13.5px] font-normal leading-[22.5px] text-[#4E5854] sm:whitespace-pre-line xl:text-[15px]">
+              {
+                "This is a teaching example. Real access would be decided on the server by the\nresponsible institution. A location never grants rights by itself."
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WorkflowFailsSection() {
+  const [selectedId, setSelectedId] = useState<string>("reject");
+  const activeProblem =
+    FAILURE_PROBLEMS.find((p) => p.id === selectedId) ?? FAILURE_PROBLEMS[0];
+
+  return (
+    <section
+      id="when-things-go-wrong"
+      className="w-full scroll-mt-[84px] bg-[#F7F8F3] pb-[96px]"
+    >
+      <figure className="relative h-[260px] w-full overflow-hidden sm:h-[340px]">
+        <Image
+          src="/images/transaction-enablement-infrastructure/exceptions-bg.webp"
+          alt="Heavy clouds over dark mountains and still water"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </figure>
+
+      <div className="relative z-10 mx-auto -mt-[88px] flex max-w-[1440px] flex-col px-[20px] sm:-mt-[118px] lg:px-[60px]">
+        <div className="flex max-w-[840px] flex-col gap-[17.2px] bg-[#F7F8F3] pt-[32px] pr-[28px] pb-[20px] sm:pt-[38.8px] sm:pr-[48px] lg:-ml-[40px] lg:pl-[40px]">
+          <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-[#34243D] sm:text-[46px] sm:leading-[51.52px] sm:whitespace-pre-line">
+            {"What happens when\na workflow fails"}
+          </h2>
+          <p className="text-[17px] font-normal leading-[28px] text-[#4E5854] sm:text-[19px] sm:leading-[30.4px] lg:whitespace-pre-line">
+            {
+              "Eight problems worth planning for. None of these responses guarantees the final\noutcome, which stays with the responsible institution."
+            }
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 pt-[24px] lg:grid-cols-12">
+          {/* Left 8 Problem Buttons (4 cols) */}
+          <div
+            role="group"
+            aria-label="Choose a problem"
+            className="flex flex-col lg:col-span-4"
+          >
+            {FAILURE_PROBLEMS.map((problem) => {
+              const isSelected = problem.id === selectedId;
+              return (
+                <button
+                  key={problem.id}
+                  type="button"
+                  suppressHydrationWarning
+                  onClick={() => setSelectedId(problem.id)}
+                  className={`flex h-[62px] w-full cursor-pointer items-center gap-[14px] border-b border-[#C9CEC4] px-[18px] text-left text-[18px] font-semibold leading-[1.6] transition-colors ${
+                    isSelected
+                      ? "bg-[#34243D] text-white"
+                      : "bg-transparent text-[#34243D] hover:bg-white/60"
+                  }`}
+                >
+                  <FailureProblemIcon id={problem.id} active={isSelected} />
+                  <span>{problem.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Detail Panel (8 cols) */}
+          <div className="flex flex-col justify-center bg-[#34243D] px-[28px] py-[40px] sm:px-[52px] sm:py-[74px] lg:col-span-8">
+            <h3 className="text-[28px] font-semibold leading-[1.3] tracking-[-0.02em] text-white sm:text-[34px]">
+              {activeProblem.label}
+            </h3>
+
+            <dl className="pt-[22px]">
+              <div className="flex flex-col gap-[2px] border-t border-[#6B577A] py-[17px]">
+                <dt className="text-[16px] font-semibold leading-[1.6] text-[#E3CB97]">
+                  What it means
+                </dt>
+                <dd className="text-[18px] font-normal leading-[1.45] text-white sm:text-[20px]">
+                  {activeProblem.means}
+                </dd>
+              </div>
+              <div className="flex flex-col gap-[2px] border-t border-[#6B577A] py-[17px]">
+                <dt className="text-[16px] font-semibold leading-[1.6] text-[#E3CB97]">
+                  What should happen next
+                </dt>
+                <dd className="text-[18px] font-normal leading-[1.45] text-white sm:text-[20px]">
+                  {activeProblem.next}
+                </dd>
+              </div>
+              <div className="flex flex-col gap-[2px] border-t border-[#6B577A] py-[17px]">
+                <dt className="text-[16px] font-semibold leading-[1.6] text-[#E3CB97]">
+                  What it never means
+                </dt>
+                <dd className="text-[18px] font-normal leading-[1.45] text-white sm:text-[20px]">
+                  {activeProblem.neverMeans}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SevenMomentsSection() {
+  return (
+    <section className="w-full bg-[#08111F] pb-[88px]">
+      <div className="relative h-[420px] w-full overflow-hidden sm:h-[660px]">
+        <Image
+          src="/images/transaction-enablement-infrastructure/moments-bg.webp"
+          alt="The moon photographed in changing phases across a dark sky"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+
+        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-start px-[20px] pt-[46.8px] lg:px-[60px]">
+          <div className="flex max-w-[680px] flex-col gap-[17.2px]">
+            <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-white sm:text-[46px] sm:leading-[51.52px] sm:whitespace-pre-line">
+              {"Same transaction, seven\ndifferent moments"}
+            </h2>
+            <p className="text-[17px] font-normal leading-[28px] text-[#D6D3DA] sm:text-[19px] sm:leading-[30.4px] lg:whitespace-pre-line">
+              {
+                "Like phases of the moon, each status shows one moment.\nReading one as another is how mistakes begin."
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto -mt-[24px] flex max-w-[1440px] flex-col gap-[26px] px-[20px] lg:px-[60px]">
+        <ol className="grid grid-cols-1 gap-[2px] sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
+          {MOMENT_STAGES.map((stage) => (
+            <li
+              key={stage.title}
+              className={`flex flex-col justify-between px-[16px] pt-[20px] pb-[22px] ${
+                stage.highlightedBg ? "bg-[#1D2A40]" : "bg-[#152033]"
+              }`}
+            >
+              <div>
+                <h3 className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-white">
+                  {stage.title}
+                </h3>
+                <p className="pt-[6px] text-[13.5px] font-normal leading-[1.45] text-[#D5DAE1] lg:whitespace-pre-line xl:text-[15px]">
+                  {stage.description}
+                </p>
+              </div>
+              <p className="pt-[32px] text-[15px] font-semibold leading-[1.45] text-[#E3CB97]">
+                {stage.notYet}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="flex flex-col items-start gap-[20px] border-[2px] border-[#B4965A] px-[24px] py-[22px] sm:flex-row sm:items-center sm:px-[28px]">
+          <MomentsAlertIcon />
+          <p className="text-[15.5px] font-bold leading-[1.5] text-white lg:whitespace-pre-line xl:text-[18px]">
+            {
+              "Received is not validated. Validated is not accepted. Accepted is not executed. Executed is not settled. Only the authorized external party\ncan declare execution or settlement."
+            }
+          </p>
         </div>
       </div>
     </section>

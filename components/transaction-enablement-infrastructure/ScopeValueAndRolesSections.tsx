@@ -1,45 +1,74 @@
 "use client";
 
+import React, { useState } from "react";
 import Image from "next/image";
-import { useState } from "react";
-import { ROLES, SCOPE_EXCLUSIONS, VALUE_CHAIN_STEPS } from "./data";
-import { ScopeRestrictionIcon } from "./icons";
-import { SectionHeader } from "./ui";
+import { AVAILABLE_TODAY_POINTS, FIVE_ROLES, SEVEN_STEPS } from "./data";
+import { AvailableNoneIcon, InfoCircleIcon, RoleOwnerIcon } from "./icons";
 
-export function ScopeAndAvailabilitySection() {
+export function CanalBridgeSplitSection() {
   return (
-    <section className="bg-[#E8EEE7] border-b-[0.8px] border-[#DCDED9] py-[50px]">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="03"
-          label="Scope and availability"
-          dots={["#34243D", "#8FA597"]}
-          title="What this page is — and isn’t"
-          lead="Read this first. Everything below explains a strategic focus, not a live service."
+    <section
+      id="the-focus"
+      className="w-full scroll-mt-[84px] bg-[#F7F8F3] pb-[96px]"
+    >
+      <figure className="relative h-[340px] w-full overflow-hidden sm:h-[590.39px]">
+        <Image
+          src="/images/transaction-enablement-infrastructure/canal-bridge.webp"
+          alt="A small boat passing beneath a bridge between tall warehouses"
+          fill
+          sizes="100vw"
+          className="object-cover"
         />
+      </figure>
 
-        <div className="pt-[42px] grid grid-cols-1 lg:grid-cols-[676.8px_1fr] gap-[32px] lg:gap-[48px] items-start">
-          <p className="text-[24px] sm:text-[30px] leading-[1.3] tracking-[-0.025em] text-[#1F2925] font-normal">
-            Execution, custody, clearing and settlement remain with{" "}
-            <span className="text-[#8A6E35]">
-              appropriately authorized, responsible institutions.
-            </span>{" "}
-            Illustrative flows explain possible controls; they do not describe
-            a live Zoiko Markets network.
-          </p>
+      <div className="relative z-10 mx-auto -mt-[70px] max-w-[1440px] px-[20px] lg:px-[60px]">
+        <div className="grid grid-cols-1 shadow-[0_24px_50px_0_rgba(36,23,41,0.16)] lg:grid-cols-12">
+          {/* Left White Column (7fr) */}
+          <div className="flex flex-col gap-[16.9px] bg-white px-[28px] py-[36px] sm:px-[48px] sm:pt-[42.76px] sm:pb-[44px] lg:col-span-7">
+            <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-[#34243D] sm:text-[46px] sm:leading-[51.52px] sm:whitespace-pre-line">
+              {"We focus on what\nsurrounds a transaction"}
+            </h2>
+            <p className="text-[16.5px] font-normal leading-[28px] text-[#4E5854] lg:whitespace-pre-line xl:text-[19px] xl:leading-[30.4px]">
+              {
+                "Think of a boat moving through a guarded canal. The banks, gates and\nlogbooks keep the journey orderly. They do not own the cargo or steer the\nboat."
+              }
+            </p>
+            <div className="flex items-start gap-[10px] pt-[4px]">
+              <span className="mt-[2.5px] shrink-0">
+                <InfoCircleIcon stroke="#7A602C" />
+              </span>
+              <p className="text-[13.5px] font-normal leading-[22.5px] text-[#4E5854] lg:whitespace-pre-line xl:text-[15px]">
+                {
+                  "Illustrative flows explain possible controls; they do not describe a live Zoiko Markets\nnetwork."
+                }
+              </p>
+            </div>
+          </div>
 
-          <div className="grid grid-cols-1 gap-[10px]">
-            {SCOPE_EXCLUSIONS.map((item) => (
-              <div
-                key={item}
-                className="bg-white px-[16px] py-[14px] flex items-center gap-[12px]"
-              >
-                <ScopeRestrictionIcon />
-                <span className="text-[14.5px] leading-[23.92px] text-[#1F2925]">
-                  {item}
-                </span>
-              </div>
-            ))}
+          {/* Right Dark Column (5fr) */}
+          <div className="flex flex-col gap-[7.1px] bg-[#34243D] px-[28px] py-[36px] sm:px-[44px] sm:pt-[44px] sm:pb-[92px] lg:col-span-5">
+            <h3 className="text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-white">
+              Available today
+            </h3>
+            <p className="text-[17px] font-normal leading-[27.2px] text-[#F7F8F3] sm:whitespace-pre-line">
+              <strong className="font-bold text-[#F7F8F3]">
+                No live service is listed.
+              </strong>
+              {" Everything on this page is a\nproposed idea."}
+            </p>
+            <ul className="flex flex-col pt-[5px]">
+              {AVAILABLE_TODAY_POINTS.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-center gap-[12px] py-[7px]"
+                >
+                  <AvailableNoneIcon />
+                  <span className="text-[17px] font-normal leading-[27.2px] text-[#F7F8F3]">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -47,177 +76,223 @@ export function ScopeAndAvailabilitySection() {
   );
 }
 
-export function ValueChainSection() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const current = VALUE_CHAIN_STEPS[selectedIndex];
+export function SevenStepsSection() {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   return (
     <section
-      id="value-chain"
-      className="bg-[#08111F] border-b-[0.8px] border-[#08111F] py-[50px]"
+      id="the-model"
+      className="w-full scroll-mt-[84px] bg-[#241729] pt-[95px] pb-[96px]"
     >
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="04"
-          label="Value chain"
-          theme="dark"
-          dots={["#34243D", "#B4965A"]}
-          title="From request to reconciliation"
-          lead="Seven separate steps. Select one to see who would own it — conceptually."
-        />
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-[17.2px] px-[20px] lg:px-[60px]">
+        <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-white sm:text-[46px]">
+          Seven steps, from request to reconciliation
+        </h2>
+        <p className="max-w-[780px] text-[17px] font-normal leading-[28px] text-[#D6D3DA] lg:whitespace-pre-line xl:text-[19px] xl:leading-[30.4px]">
+          {
+            "Select a step to see who is responsible, what should happen, and what happens\nwhen it does not. Step 5 always belongs to an outside, authorized institution."
+          }
+        </p>
 
-        <div className="pt-[42px]">
-          <div
-            role="tablist"
-            aria-label="Value chain steps"
-            className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-[6px]"
-          >
-            {VALUE_CHAIN_STEPS.map((step, idx) => {
-              const isSelected = idx === selectedIndex;
-              const isLast = idx === VALUE_CHAIN_STEPS.length - 1;
+        {/* Horizontal 7-Panel Accordion */}
+        <ol className="flex flex-col gap-[6px] pt-[10px] lg:h-[586.8px] lg:flex-row lg:pt-[26.8px]">
+          {SEVEN_STEPS.map((step, idx) => {
+            const isActive = idx === activeIndex;
+            const isCreamTab = !isActive && step.collapsedTheme === "cream";
+
+            if (isActive) {
               return (
-                <button
+                <li
                   key={step.num}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedIndex(idx)}
-                  className={`relative flex flex-col justify-between text-left h-[128.9px] px-[14px] py-[16px] transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-[#B4965A] border-[0.8px] border-[#B4965A]"
-                      : step.dashed
-                      ? "border-[0.8px] border-dashed border-white/[0.18] hover:border-[#B4965A]/60"
-                      : "border-[0.8px] border-white/[0.18] hover:border-[#B4965A]/60"
-                  }`}
+                  className="relative flex min-h-[420px] flex-col justify-between overflow-hidden bg-[#34243D] lg:h-[560px] lg:flex-[6.4_1_0%]"
                 >
-                  <div>
-                    <p
-                      className={`text-[12px] font-medium tracking-[0.1em] ${
-                        isSelected ? "text-[#08111F]" : "text-[#B4965A]"
+                  <Image
+                    src={step.image}
+                    alt={step.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 663px"
+                    className="object-cover"
+                  />
+
+                  <button
+                    type="button"
+                    suppressHydrationWarning
+                    onClick={() => setActiveIndex(idx)}
+                    aria-expanded={true}
+                    className="relative z-10 inline-flex w-fit cursor-pointer items-center gap-[14px] bg-[#B4965A] py-[16px] pr-[26px] pl-[20px] text-[#241729]"
+                  >
+                    <em className="w-[26px] text-center text-[23px] font-semibold not-italic leading-[1.6]">
+                      {step.num}
+                    </em>
+                    <span className="text-[23px] font-semibold leading-[1.6]">
+                      {step.title}
+                    </span>
+                  </button>
+
+                  <div className="relative z-10 mt-auto max-w-[615px] bg-[#F7F8F3] px-[24px] py-[24px] sm:px-[28px] sm:pb-[26px]">
+                    <dl className="grid grid-cols-1 gap-[18px] sm:grid-cols-3 sm:gap-[24px]">
+                      <div className="flex flex-col gap-[3px]">
+                        <dt className="text-[15px] font-semibold leading-[1.6] text-[#7A602C]">
+                          Who is responsible
+                        </dt>
+                        <dd className="text-[16px] font-normal leading-[24px] text-[#1F2925] sm:whitespace-pre-line">
+                          {step.owner}
+                        </dd>
+                      </div>
+                      <div className="flex flex-col gap-[3px]">
+                        <dt className="text-[15px] font-semibold leading-[1.6] text-[#7A602C]">
+                          What should happen
+                        </dt>
+                        <dd className="text-[16px] font-normal leading-[24px] text-[#1F2925] lg:whitespace-pre-line">
+                          {step.shouldHappen}
+                        </dd>
+                      </div>
+                      <div className="flex flex-col gap-[3px]">
+                        <dt className="text-[15px] font-semibold leading-[1.6] text-[#7A602C]">
+                          If something is wrong
+                        </dt>
+                        <dd className="text-[16px] font-normal leading-[24px] text-[#1F2925] lg:whitespace-pre-line">
+                          {step.ifWrong}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </li>
+              );
+            }
+
+            return (
+              <li
+                key={step.num}
+                className="relative flex overflow-hidden bg-[#34243D] lg:h-[560px] lg:flex-[1_1_0%]"
+              >
+                <div className="pointer-events-none absolute inset-0 opacity-[0.55]">
+                  <Image
+                    src={step.image}
+                    alt={step.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 120px"
+                    className="object-cover"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  suppressHydrationWarning
+                  onClick={() => setActiveIndex(idx)}
+                  aria-expanded={false}
+                  className="relative z-10 flex w-full cursor-pointer items-end focus:outline-none"
+                >
+                  <div
+                    className={`flex w-full items-center gap-[12px] px-[20px] py-[16px] transition-colors lg:h-[290px] lg:flex-col lg:justify-end lg:px-0 lg:py-[20px] ${
+                      isCreamTab
+                        ? "bg-[#F7F8F3] hover:bg-white"
+                        : "bg-[#34243D] hover:bg-[#412E4C]"
+                    }`}
+                  >
+                    <span className="hidden h-[190px] w-[29px] items-center justify-center lg:flex">
+                      <span
+                        className={`-rotate-90 text-[18px] font-semibold leading-[1.6] whitespace-nowrap ${
+                          isCreamTab ? "text-[#34243D]" : "text-white"
+                        }`}
+                      >
+                        {step.title}
+                      </span>
+                    </span>
+                    <em
+                      className={`text-[18px] font-semibold not-italic leading-[1.6] ${
+                        isCreamTab ? "text-[#7A602C]" : "text-[#E3CB97]"
                       }`}
                     >
                       {step.num}
-                    </p>
-                    <p
-                      className={`pt-[10px] text-[15.5px] font-medium leading-[20.15px] ${
-                        isSelected ? "text-[#08111F]" : "text-white"
+                    </em>
+                    <span
+                      className={`text-[18px] font-semibold leading-[1.6] lg:hidden ${
+                        isCreamTab ? "text-[#34243D]" : "text-white"
                       }`}
                     >
                       {step.title}
-                    </p>
+                    </span>
                   </div>
-
-                  <p
-                    className={`text-[12px] leading-[19.8px] ${
-                      isSelected ? "text-[#08111F]" : "text-[#8F99A6]"
-                    }`}
-                  >
-                    {step.tag}
-                  </p>
-
-                  {!isLast && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden lg:block absolute -right-[8px] top-[56.67px] z-10 w-[11px] h-[11px] rotate-45 bg-[#08111F] border-t-[0.8px] border-r-[0.8px] border-[#B4965A]"
-                    />
-                  )}
                 </button>
-              );
-            })}
-          </div>
+              </li>
+            );
+          })}
+        </ol>
 
-          <div
-            role="tabpanel"
-            className="mt-[18px] border-[0.8px] border-[#B4965A]/50 grid grid-cols-1 lg:grid-cols-[663.79px_1fr]"
-          >
-            <div className="p-[26px] flex flex-col justify-between">
-              <div>
-                <h3 className="text-[24px] font-medium leading-[26.88px] tracking-[-0.025em] text-white">
-                  {current.title}
-                </h3>
-                <p className="pt-[8px] text-[16px] leading-[26.4px] text-[#C9D0D8] max-w-[612px]">
-                  {current.description}
-                </p>
-              </div>
-            </div>
-
-            <div className="p-[26px] bg-[#111C2E] border-t-[0.8px] lg:border-t-0 lg:border-l-[0.8px] border-[#B4965A]/50 flex flex-col justify-center">
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#B4965A]">
-                Owner (conceptual)
-              </p>
-              <p className="pt-[8px] text-[20px] leading-[33px] tracking-[-0.01em] text-white">
-                {current.owner}
-              </p>
-              <p className="pt-[12px] text-[13px] leading-[21.45px] text-[#8F99A6]">
-                {current.disclaimer}
-              </p>
-            </div>
-          </div>
+        <div className="flex items-start gap-[10px] pt-[8.8px]">
+          <span className="mt-[1.5px] shrink-0">
+            <InfoCircleIcon stroke="#D6D3DA" />
+          </span>
+          <p className="text-[15px] font-normal leading-[22.5px] text-[#D6D3DA]">
+            Illustrative model — not a representation of a deployed Zoiko Markets service. The steps show a general idea, not the rules of any country or market.
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-export function RolesAndResponsibilitiesSection() {
+export function FiveRolesSection() {
   return (
-    <section className="bg-white border-b-[0.8px] border-[#DCDED9] py-[50px]">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-[32px]">
-        <SectionHeader
-          index="05"
-          label="Roles and responsibilities"
-          dots={["#34243D"]}
-          title="Who does what"
-          lead="Five conceptual roles. Responsibility for regulated outcomes never moves silently between them."
-        />
+    <section className="w-full bg-[#E8EEE7] pt-[95px] pb-[96px]">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-[17.2px] px-[20px] lg:px-[60px]">
+        <h2 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.022em] text-[#34243D] sm:text-[46px]">
+          Five roles, each with a clear job
+        </h2>
+        <p className="max-w-[780px] text-[17px] font-normal leading-[28px] text-[#4E5854] lg:whitespace-pre-line xl:text-[19px] xl:leading-[30.4px]">
+          {
+            "Execution, custody, clearing and settlement remain with appropriately authorized\nresponsible institutions."
+          }
+        </p>
 
-        <div className="pt-[42px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-[14px]">
-          {ROLES.map((role) => (
-            <article
+        <ul className="grid grid-cols-1 gap-[18px] pt-[12px] sm:grid-cols-2 lg:grid-cols-5">
+          {FIVE_ROLES.map((role) => (
+            <li
               key={role.title}
-              className="flex flex-col bg-white border-[0.8px] border-[#DCDED9] shadow-[0_10px_20px_0_rgba(0,0,0,0.1)]"
+              className={`flex flex-col bg-white ${
+                role.highlighted ? "border-[4px] border-[#B4965A]" : ""
+              }`}
             >
-              <div
-                className="relative w-full h-[150px] overflow-hidden"
-                style={{
-                  background:
-                    "linear-gradient(150deg, rgba(52, 36, 61, 1) 0%, rgba(8, 17, 31, 1) 100%)",
-                }}
-              >
-                <div className="relative w-full h-full opacity-90">
-                  <Image
-                    src={role.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 224px"
-                    className="object-cover"
-                  />
-                </div>
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(150deg, rgba(52, 36, 61, 0.35) 0%, rgba(36, 29, 50, 0.28) 50%, rgba(8, 17, 31, 0.2) 100%)",
-                  }}
+              <figure className="relative h-[260px] w-full shrink-0 overflow-hidden">
+                <Image
+                  src={role.image}
+                  alt={role.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 250px"
+                  className="object-cover"
                 />
-              </div>
-
-              <div className="p-[20px] flex-1 flex flex-col justify-between gap-[6px]">
-                <div>
-                  <h3 className="text-[17px] font-semibold leading-[19.04px] tracking-[-0.01em] text-[#1F2925]">
+              </figure>
+              <div className="flex flex-1 flex-col justify-between px-[20px] pt-[20px] pb-[22px]">
+                <div className="flex flex-col">
+                  <h3 className="text-[21px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#34243D]">
                     {role.title}
                   </h3>
-                  <p className="pt-[6px] text-[14px] leading-[23.1px] text-[#5F6863]">
+                  <p className="pt-[6px] text-[14.5px] font-normal leading-[22px] text-[#1F2925] lg:whitespace-pre-line xl:text-[16px] xl:leading-[24px]">
                     {role.description}
                   </p>
                 </div>
 
-                <p className="pt-[10px] mt-[8px] border-t-[0.8px] border-dashed border-[#DCDED9] text-[12px] leading-[19.8px] text-[#8A6E35]">
-                  {role.footer}
-                </p>
+                <div className="mt-[24px] flex items-start gap-[10px] border-t border-[#D5D9D0] pt-[14px]">
+                  <span className="mt-[2px] shrink-0">
+                    <RoleOwnerIcon />
+                  </span>
+                  <span className="text-[13.5px] font-semibold leading-[1.4] text-[#34243D] lg:whitespace-pre-line xl:text-[15px]">
+                    {role.ownershipLabel}
+                  </span>
+                </div>
               </div>
-            </article>
+            </li>
           ))}
+        </ul>
+
+        <div className="flex items-start gap-[10px] pt-[6.8px]">
+          <span className="mt-[1.5px] shrink-0">
+            <InfoCircleIcon stroke="#4E5854" />
+          </span>
+          <p className="text-[15px] font-normal leading-[22.5px] text-[#4E5854]">
+            Conceptual roles only. The people pictured are stock photography, not staff, partners or clients.
+          </p>
         </div>
       </div>
     </section>

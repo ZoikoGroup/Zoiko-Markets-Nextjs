@@ -1,597 +1,858 @@
-export const HERO_TRACE_STEPS = [
-  {
-    status: "RECEIVED",
-    subtitle: "Request logged",
-    time: "T+00",
-    completed: true,
-    accentDash: false,
-  },
-  {
-    status: "VALIDATED",
-    subtitle: "Format & rules",
-    time: "T+01",
-    completed: true,
-    accentDash: false,
-  },
-  {
-    status: "AUTHORIZED",
-    subtitle: "Permissions checked",
-    time: "T+02",
-    completed: true,
-    accentDash: false,
-  },
-  {
-    status: "ORCHESTRATED",
-    subtitle: "Steps sequenced",
-    time: "T+03",
-    completed: true,
-    accentDash: false,
-  },
-  {
-    status: "EXTERNAL",
-    subtitle: "Owned by authorized institution",
-    time: "EXT",
-    completed: false,
-    accentDash: true,
-  },
-  {
-    status: "ACKNOWLEDGED",
-    subtitle: "Receipt — not settlement",
-    time: "—",
-    completed: false,
-    accentDash: false,
-  },
-  {
-    status: "RECONCILED",
-    subtitle: "Matched against records",
-    time: "—",
-    completed: false,
-    accentDash: false,
-  },
-] as const;
-
-export const FOUNDATIONS = [
-  {
-    id: "control",
-    index: "Foundation 01",
-    title: "Control",
-    description: "Rules, permissions and checks applied consistently.",
-    bg: "#34243D",
-    textHex: "#F7F8F3",
-  },
-  {
-    id: "orchestration",
-    index: "Foundation 02",
-    title: "Orchestration",
-    description: "Steps sequenced with accountable hand-offs.",
-    bg: "#B4965A",
-    textHex: "#1F2925",
-  },
-  {
-    id: "integration",
-    index: "Foundation 03",
-    title: "Integration",
-    description: "Systems and formats that work together.",
-    bg: "#08111F",
-    textHex: "#F7F8F3",
-  },
-  {
-    id: "evidence",
-    index: "Foundation 04",
-    title: "Evidence",
-    description: "A record of what happened, and why.",
-    bg: "#E8EEE7",
-    textHex: "#1F2925",
-  },
-] as const;
-
-export const SCOPE_EXCLUSIONS = [
-  "No live transaction processing",
-  "No licensed service implied",
-  "No deployed connectors or APIs",
-  "No onboarding portal",
-] as const;
-
-export interface ValueChainStep {
-  num: string;
+export interface HeroQuadTile {
   title: string;
-  tag: "Workflow" | "External";
-  dashed: boolean;
-  description: string;
-  owner: string;
-  disclaimer: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+  key: "control" | "orchestration" | "integration" | "evidence";
+  badgePosition: "top-left" | "top-right" | "bottom-left" | "bottom-right";
 }
 
-export const VALUE_CHAIN_STEPS: ValueChainStep[] = [
+export interface AnchorNavItem {
+  label: string;
+  href: string;
+}
+
+export interface SevenStepItem {
+  num: string;
+  title: string;
+  image: string;
+  alt: string;
+  owner: string;
+  shouldHappen: string;
+  ifWrong: string;
+  collapsedTheme?: "plum" | "cream";
+}
+
+export interface RoleCard {
+  title: string;
+  description: string;
+  ownershipLabel: string;
+  image: string;
+  alt: string;
+  highlighted?: boolean;
+}
+
+export interface ControlPatternCard {
+  title: string;
+  description: string;
+  analogy: string;
+  image: string;
+  alt: string;
+  span: "7" | "5";
+}
+
+export interface EvidenceRecordVersion {
+  id: "v1" | "v2";
+  buttonLabel: string;
+  heading: string;
+  badge: string;
+  rows: {
+    term: string;
+    value: string;
+    hint: string;
+  }[];
+  footerNote: string;
+}
+
+export interface GatewayCard {
+  status: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+}
+
+export interface EntitlementScenario {
+  id: string;
+  label: string;
+  results: Record<
+    "tenant" | "role" | "institution" | "product" | "jurisdiction" | "consent" | "authorization",
+    "Passes" | "Fails"
+  >;
+  statusSummary: string;
+  passed: boolean;
+}
+
+export interface FailureProblemItem {
+  id:
+    | "reject"
+    | "hold"
+    | "duplicate"
+    | "timeout"
+    | "reversal"
+    | "mismatch"
+    | "review"
+    | "escalation";
+  label: string;
+  means: string;
+  next: string;
+  neverMeans: string;
+}
+
+export interface MomentStageCard {
+  title: string;
+  description: string;
+  notYet: string;
+  highlightedBg?: boolean;
+}
+
+export interface ReconciliationResultRow {
+  key: "matched" | "adjusted" | "missing" | "unresolved";
+  title: string;
+  description: string;
+  statusLabel: string;
+}
+
+export interface SecurityPrincipleItem {
+  key: "least" | "tamper" | "retention" | "logging" | "segregation" | "recovery";
+  title: string;
+  description: string;
+  tallBottom?: boolean;
+}
+
+export interface ReadinessStepCard {
+  num: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  offsetDown?: boolean;
+}
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface RelatedFocusItem {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+  alt: string;
+}
+
+export const HERO_QUAD_TILES: HeroQuadTile[] = [
   {
-    num: "01",
-    title: "Request",
-    tag: "Workflow",
-    dashed: false,
-    description: "A workflow asks for something to happen.",
-    owner: "Requesting institution",
-    disclaimer: "Illustrative — not a description of a deployed Zoiko Markets process.",
+    key: "control",
+    title: "Control",
+    subtitle: "Check it is allowed.",
+    image: "/images/transaction-enablement-infrastructure/hero-control.webp",
+    alt: "A person checking a page line by line with a pen",
+    badgePosition: "top-left",
   },
   {
-    num: "02",
-    title: "Validation",
-    tag: "Workflow",
-    dashed: false,
-    description: "Input format, required fields and schema rules are verified consistently before moving forward.",
-    owner: "Control operator",
-    disclaimer: "Illustrative — not a description of a deployed Zoiko Markets process.",
-  },
-  {
-    num: "03",
-    title: "Authorization",
-    tag: "Workflow",
-    dashed: false,
-    description: "Permissions, mandates, limits and named human approvals are checked against agreed policy.",
-    owner: "Authorized approver",
-    disclaimer: "Illustrative — not a description of a deployed Zoiko Markets process.",
-  },
-  {
-    num: "04",
+    key: "orchestration",
     title: "Orchestration",
-    tag: "Workflow",
-    dashed: false,
-    description: "Dependent workflow steps are ordered cleanly and prepared for hand-off with an audit reference.",
-    owner: "Control operator",
-    disclaimer: "Illustrative — not a description of a deployed Zoiko Markets process.",
+    subtitle: "Do steps in the right order.",
+    image: "/images/transaction-enablement-infrastructure/hero-orchestration.webp",
+    alt: "A dense city at night seen from above, its streets lit",
+    badgePosition: "top-right",
   },
   {
-    num: "05",
-    title: "External processing",
-    tag: "External",
-    dashed: true,
-    description: "Regulated execution, clearing, custody or banking sits outside the orchestration layer.",
-    owner: "Appropriately authorized institution",
-    disclaimer: "Illustrative — external processing remains strictly with authorized legal entities.",
+    key: "integration",
+    title: "Integration",
+    subtitle: "Help systems understand\neach other.",
+    image: "/images/transaction-enablement-infrastructure/hero-integration.webp",
+    alt: "A person walking across a long suspension bridge",
+    badgePosition: "bottom-left",
   },
   {
-    num: "06",
-    title: "Acknowledgement",
-    tag: "External",
-    dashed: true,
-    description: "A counterparty or external processor confirms message receipt — separate from execution or finality.",
-    owner: "External processor",
-    disclaimer: "Illustrative — acknowledgement confirms receipt only, never settlement.",
-  },
-  {
-    num: "07",
-    title: "Reconciliation",
-    tag: "Workflow",
-    dashed: false,
-    description: "External confirmations are matched against recorded evidence, and mismatches stay open for review.",
-    owner: "Data steward",
-    disclaimer: "Illustrative — not a description of a deployed Zoiko Markets process.",
+    key: "evidence",
+    title: "Evidence",
+    subtitle: "Keep a record anyone can\nfollow.",
+    image: "/images/transaction-enablement-infrastructure/hero-evidence.webp",
+    alt: "Personal items laid out one by one in neat rows",
+    badgePosition: "bottom-right",
   },
 ];
 
-export const ROLES = [
+export const ON_THIS_PAGE_ITEMS: AnchorNavItem[] = [
+  { label: "The focus", href: "#the-focus" },
+  { label: "The model", href: "#the-model" },
+  { label: "Evidence", href: "#evidence" },
+  { label: "When things go wrong", href: "#when-things-go-wrong" },
+  { label: "Boundaries", href: "#boundaries" },
+  { label: "Getting ready", href: "#getting-ready" },
+  { label: "Questions", href: "#questions" },
+];
+
+export const AVAILABLE_TODAY_POINTS: string[] = [
+  "No transactions are processed here",
+  "No licensed service is offered or implied",
+  "No connections or partners are claimed",
+];
+
+export const SEVEN_STEPS: SevenStepItem[] = [
+  {
+    num: "1",
+    title: "Request",
+    image: "/images/transaction-enablement-infrastructure/step-01.webp",
+    alt: "Hands typing on a laptop",
+    owner: "The originator",
+    shouldHappen: "A workflow request is\ncreated with its\napproved context.",
+    ifWrong: "A request is only a\nrequest. It never\nmeans approval.",
+  },
+  {
+    num: "2",
+    title: "Validation",
+    image: "/images/transaction-enablement-infrastructure/step-02.webp",
+    alt: "A fan of color samples used for matching",
+    owner: "Validation rules owner",
+    shouldHappen: "Format, identifiers and\nrequired fields pass\nstated schema checks.",
+    ifWrong: "Malformed requests\nstop here with a clear\nreason code.",
+  },
+  {
+    num: "3",
+    title: "Authorization",
+    image: "/images/transaction-enablement-infrastructure/step-03.webp",
+    alt: "A person writing in a notebook",
+    owner: "Authorized approver",
+    shouldHappen: "Entitlements, limits,\njurisdiction and consent\nare confirmed.",
+    ifWrong: "Unapproved items\nhold for human review\nand never advance.",
+  },
+  {
+    num: "4",
+    title: "Orchestration",
+    image: "/images/transaction-enablement-infrastructure/step-04.webp",
+    alt: "Trucks lined up in order, ready to leave",
+    owner: "Workflow coordinator",
+    shouldHappen: "Prerequisites complete\nin sequence and hand\noff cleanly.",
+    ifWrong: "Out-of-order steps pause\nuntil earlier steps\ncomplete.",
+  },
+  {
+    num: "5",
+    title: "External processing",
+    image: "/images/transaction-enablement-infrastructure/step-05.webp",
+    alt: "Stacked sacks of goods in a warehouse",
+    owner: "Authorized external\ninstitution",
+    shouldHappen: "The licensed party makes\nregulated decisions and\nprocesses externally.",
+    ifWrong: "Any regulated failure\nremains owned by that\nexternal institution.",
+    collapsedTheme: "cream",
+  },
+  {
+    num: "6",
+    title: "Acknowledgement",
+    image: "/images/transaction-enablement-infrastructure/step-06.webp",
+    alt: "A smiling man taking a phone call",
+    owner: "Receiving gateway",
+    shouldHappen: "Structured response is\nreceived and recorded\nas confirmation only.",
+    ifWrong: "Missing replies raise\ntimeouts without\nassuming completion.",
+  },
+  {
+    num: "7",
+    title: "Reconciliation",
+    image: "/images/transaction-enablement-infrastructure/step-07.webp",
+    alt: "People comparing notes on a large sheet of paper",
+    owner: "Reconciliation owner",
+    shouldHappen: "Expected records and\nconfirmed answers are\nmatched with evidence.",
+    ifWrong: "Exceptions remain open\nand assigned to a\nnamed owner.",
+  },
+];
+
+export const FIVE_ROLES: RoleCard[] = [
   {
     title: "Institution",
-    description: "Starts the workflow and owns its business purpose.",
-    footer: "Owns the request",
+    description: "Starts the request and\ndecides whether to go\nahead.",
+    ownershipLabel: "Owns its customers and\nits own records",
     image: "/images/transaction-enablement-infrastructure/role-01.webp",
+    alt: "A team in discussion around a table",
   },
   {
     title: "Authorized provider",
-    description: "Holds the permissions for the regulated activity.",
-    footer: "Owns the regulated action",
+    description: "Holds the license and\nmakes regulated decisions.",
+    ownershipLabel: "Owns execution,\ncustody and settlement",
     image: "/images/transaction-enablement-infrastructure/role-02.webp",
+    alt: "A man in a dark suit",
+    highlighted: true,
   },
   {
     title: "External processor",
-    description: "Carries out processing outside the workflow.",
-    footer: "Owns its processing outcome",
+    description: "Carries out agreed\nprocessing and sends a\nreply.",
+    ownershipLabel: "Owns its own systems\nand outcomes",
     image: "/images/transaction-enablement-infrastructure/role-03.webp",
+    alt: "A person working at a laptop in the evening",
   },
   {
     title: "Data steward",
-    description: "Keeps records accurate and authoritative.",
-    footer: "Owns record quality",
+    description: "Looks after sources, usage\nrights and corrections.",
+    ownershipLabel: "Owns data quality and\npermitted use",
     image: "/images/transaction-enablement-infrastructure/role-04.webp",
+    alt: "A smiling woman wearing glasses outdoors",
   },
   {
     title: "Control operator",
-    description: "Runs checks and orchestration within agreed rules.",
-    footer: "Owns control execution",
+    description: "Runs the checks and\nreviews anything on hold.",
+    ownershipLabel: "Owns review decisions,\nnever the transaction",
     image: "/images/transaction-enablement-infrastructure/role-05.webp",
-  },
-] as const;
-
-export const PATTERNS = [
-  {
-    id: "rule-checks",
-    title: "Rule checks",
-    description: "Each request is checked against agreed rules before it moves.",
-  },
-  {
-    id: "sequencing",
-    title: "Process sequencing",
-    description: "Steps run in a defined order, with clear dependencies.",
-  },
-  {
-    id: "handoffs",
-    title: "Accountable hand-offs",
-    description: "Every hand-off has a named sender and receiver.",
-  },
-  {
-    id: "separation",
-    title: "Separation of duties",
-    description: "No single person or system controls every step.",
-  },
-] as const;
-
-export interface LedgerRow {
-  sourceId: string;
-  eventTime: string;
-  actor: string;
-  decisionVersion: string;
-  status: "Validated" | "Authorized" | "Held" | "Rejected";
-  auditRef: string;
-}
-
-export const LEDGER_ROWS: LedgerRow[] = [
-  {
-    sourceId: "SRC-SPEC-001",
-    eventTime: "2026-01-15 09:30:00",
-    actor: "system:validator",
-    decisionVersion: "rules v1.0 (spec)",
-    status: "Validated",
-    auditRef: "AUD-SPEC-01",
-  },
-  {
-    sourceId: "SRC-SPEC-001",
-    eventTime: "2026-01-15 09:30:02",
-    actor: "role:approver",
-    decisionVersion: "policy v1.0 (spec)",
-    status: "Authorized",
-    auditRef: "AUD-SPEC-02",
-  },
-  {
-    sourceId: "SRC-SPEC-002",
-    eventTime: "2026-01-15 09:31:10",
-    actor: "system:orchestrator",
-    decisionVersion: "flow v1.0 (spec)",
-    status: "Held",
-    auditRef: "AUD-SPEC-03",
-  },
-  {
-    sourceId: "SRC-SPEC-003",
-    eventTime: "2026-01-15 09:32:45",
-    actor: "system:validator",
-    decisionVersion: "rules v1.0 (spec)",
-    status: "Rejected",
-    auditRef: "AUD-SPEC-04",
+    alt: "A man with glasses in front of a gray wall",
   },
 ];
 
-export const INTEGRATION_ITEMS = [
+export const CONTROL_PATTERNS: ControlPatternCard[] = [
   {
-    id: "connectors",
+    title: "Rule checks",
+    description: "Compare each request with the rules before\nit moves.",
+    analogy: "Like checking the map before you set off.",
+    image: "/images/transaction-enablement-infrastructure/pattern-01.webp",
+    alt: "Hands working together over an open map and notebook",
+    span: "7",
+  },
+  {
+    title: "Process sequencing",
+    description: "Nothing starts until the step before it is\ncomplete.",
+    analogy: "Like traffic moving in lanes.",
+    image: "/images/transaction-enablement-infrastructure/pattern-02.webp",
+    alt: "Streams of light flowing in one direction along a city road",
+    span: "5",
+  },
+  {
+    title: "Accountable handoffs",
+    description: "Every handover names who gave it and who\ntook it.",
+    analogy: "Like passing a baton, with both names written\ndown.",
+    image: "/images/transaction-enablement-infrastructure/pattern-03.webp",
+    alt: "Colleagues working side by side at a wooden table",
+    span: "5",
+  },
+  {
+    title: "Separation of duties",
+    description: "The person who asks is never the only\nperson who approves.",
+    analogy: "Like separate panels that share one frame.",
+    image: "/images/transaction-enablement-infrastructure/pattern-04.webp",
+    alt: "Tall colored panels standing side by side, each one separate",
+    span: "7",
+  },
+];
+
+export const EVIDENCE_VERSIONS: EvidenceRecordVersion[] = [
+  {
+    id: "v1",
+    buttonLabel: "Version 1",
+    heading: "Evidence record, version 1",
+    badge: "Specimen, not real data",
+    rows: [
+      {
+        term: "Source ID",
+        value: "SPECIMEN-SOURCE-01",
+        hint: "Where the information came from.",
+      },
+      {
+        term: "Event time",
+        value: "2026-01-15, 10:30 UTC (example)",
+        hint: "When it happened, with the time zone.",
+      },
+      {
+        term: "Actor",
+        value: "Role: rules checker",
+        hint: "Which role did it. No real names appear here.",
+      },
+      {
+        term: "Decision version",
+        value: "Policy 1.0 (example)",
+        hint: "Which version of the rules was used.",
+      },
+      {
+        term: "Status",
+        value: "Validated",
+        hint: "What is known at this moment.",
+      },
+      {
+        term: "Audit reference",
+        value: "SPECIMEN-AUDIT-01",
+        hint: "How a reviewer can find it again.",
+      },
+    ],
+    footerNote:
+      "This is the first entry. The layout is designed for attributable records. We make no claim that\nthey cannot be changed.",
+  },
+  {
+    id: "v2",
+    buttonLabel: "Version 2, corrected",
+    heading: "Evidence record, version 2",
+    badge: "Specimen, not real data",
+    rows: [
+      {
+        term: "Source ID",
+        value: "SPECIMEN-SOURCE-01 (linked)",
+        hint: "Links back to the original entry instead of overwriting it.",
+      },
+      {
+        term: "Event time",
+        value: "2026-01-15, 10:42 UTC (example)",
+        hint: "Correction time recorded separately.",
+      },
+      {
+        term: "Actor",
+        value: "Role: control reviewer",
+        hint: "Named role that approved the amendment.",
+      },
+      {
+        term: "Decision version",
+        value: "Policy 1.1 (example)",
+        hint: "Updated rule reference preserved in the audit trail.",
+      },
+      {
+        term: "Status",
+        value: "Adjusted with note",
+        hint: "Shows the amended state clearly.",
+      },
+      {
+        term: "Audit reference",
+        value: "SPECIMEN-AUDIT-02 → SPECIMEN-AUDIT-01",
+        hint: "Cross-references the prior version cleanly.",
+      },
+    ],
+    footerNote:
+      "Version 2 preserves Version 1 in full and records who proposed and approved the correction.",
+  },
+];
+
+export const GATEWAY_CARDS: GatewayCard[] = [
+  {
+    status: "Proposed",
     title: "Candidate connectors",
-    description: "Possible integrations — none verified or live.",
+    description:
+      "Possible links to outside systems. None is named\nuntil it is tested and approved.",
+    image: "/images/transaction-enablement-infrastructure/gateway-01.webp",
+    alt: "Bridge cables converging on a tall stone tower",
   },
   {
-    id: "gateway",
-    title: "API gateway concept",
-    description: "One governed entry point for requests.",
-  },
-  {
-    id: "mapping",
+    status: "Proposed",
     title: "Format mapping",
-    description: "Translating between formats without losing meaning.",
+    description:
+      "Translates fields between systems and records\nwhich version of the mapping was used.",
+    image: "/images/transaction-enablement-infrastructure/gateway-02.webp",
+    alt: "A person writing notes beside several open books",
   },
   {
-    id: "fallback",
+    status: "Proposed",
     title: "Fallback states",
-    description: "If a connection fails, work is held for review — not rerouted silently.",
+    description:
+      "If a link is down, the request waits as pending or\nnot sent. It never looks complete.",
+    image: "/images/transaction-enablement-infrastructure/gateway-03.webp",
+    alt: "Open umbrellas overlapping against the sky",
   },
-] as const;
+];
 
-export const ENTITLEMENT_CHECKS = [
-  {
-    id: "tenant",
-    title: "Tenant",
-    description: "The right organization’s environment",
-  },
-  {
-    id: "role",
-    title: "Role",
-    description: "What this user or system may do",
-  },
-  {
-    id: "institution",
-    title: "Institution",
-    description: "The accountable institution",
-  },
-  {
-    id: "product",
-    title: "Product",
-    description: "The product or workflow in scope",
-  },
-  {
-    id: "jurisdiction",
-    title: "Jurisdiction",
-    description: "Where the activity is allowed",
-  },
-  {
-    id: "consent",
-    title: "Consent",
-    description: "Any required permission from the data subject",
-  },
-  {
-    id: "authorization",
-    title: "Authorization",
-    description: "Explicit approval for this action",
-  },
-] as const;
+export const ENTITLEMENT_CHECK_FIELDS: {
+  id:
+    | "tenant"
+    | "role"
+    | "institution"
+    | "product"
+    | "jurisdiction"
+    | "consent"
+    | "authorization";
+  label: string;
+  hint: string;
+}[] = [
+  { id: "tenant", label: "Tenant", hint: "The right customer space" },
+  { id: "role", label: "Role", hint: "A job that needs it" },
+  { id: "institution", label: "Institution", hint: "The right organization" },
+  { id: "product", label: "Product", hint: "The right kind of product" },
+  { id: "jurisdiction", label: "Jurisdiction", hint: "The right place" },
+  { id: "consent", label: "Consent", hint: "Permission was given" },
+  { id: "authorization", label: "Authorization", hint: "The action is approved" },
+];
 
-export const EXCEPTIONS = [
+export const ENTITLEMENT_SCENARIOS: EntitlementScenario[] = [
+  {
+    id: "all-match",
+    label: "Everything matches",
+    results: {
+      tenant: "Passes",
+      role: "Passes",
+      institution: "Passes",
+      product: "Passes",
+      jurisdiction: "Passes",
+      consent: "Passes",
+      authorization: "Passes",
+    },
+    statusSummary:
+      "All seven checks pass. The request may move to the next step. It is still\nnot executed.",
+    passed: true,
+  },
+  {
+    id: "wrong-role",
+    label: "Right person, wrong role",
+    results: {
+      tenant: "Passes",
+      role: "Fails",
+      institution: "Passes",
+      product: "Passes",
+      jurisdiction: "Passes",
+      consent: "Passes",
+      authorization: "Fails",
+    },
+    statusSummary:
+      "Stopped at Role and Authorization. The request is held before forwarding and routed for review.",
+    passed: false,
+  },
+  {
+    id: "wrong-region",
+    label: "Right team, wrong region",
+    results: {
+      tenant: "Passes",
+      role: "Passes",
+      institution: "Passes",
+      product: "Passes",
+      jurisdiction: "Fails",
+      consent: "Passes",
+      authorization: "Fails",
+    },
+    statusSummary:
+      "Stopped at Jurisdiction and Authorization. Geographic scope mismatches block execution cleanly.",
+    passed: false,
+  },
+  {
+    id: "consent-ended",
+    label: "Consent has ended",
+    results: {
+      tenant: "Passes",
+      role: "Passes",
+      institution: "Passes",
+      product: "Passes",
+      jurisdiction: "Passes",
+      consent: "Fails",
+      authorization: "Fails",
+    },
+    statusSummary:
+      "Stopped at Consent. When an authorization or consent expires, downstream processing stops.",
+    passed: false,
+  },
+];
+
+export const FAILURE_PROBLEMS: FailureProblemItem[] = [
   {
     id: "reject",
-    title: "Reject",
-    description: "Fails a check; returned with a reason.",
-    barColor: "#9A3E1C",
+    label: "Reject",
+    means: "A check failed, and the request cannot go forward.",
+    next: "Say why in plain words and record which rule was used.",
+    neverMeans: "That it cannot be corrected and sent again.",
   },
   {
     id: "hold",
-    title: "Hold",
-    description: "Paused pending information or review.",
-    barColor: "#B4965A",
+    label: "Hold",
+    means: "The workflow pauses because a condition or sign-off is incomplete.",
+    next: "Assign a named owner and show exactly what information is missing.",
+    neverMeans: "That the request was accepted or processed.",
   },
   {
     id: "duplicate",
-    title: "Duplicate",
-    description: "Detected and processed once only.",
-    barColor: "#34243D",
+    label: "Duplicate",
+    means: "The same request identifier was seen more than once.",
+    next: "Retain the first record, flag the repeat and avoid acting twice.",
+    neverMeans: "That a second transaction occurred.",
   },
   {
     id: "timeout",
-    title: "Timeout",
-    description: "No response in time; outcome unknown, not assumed.",
-    barColor: "#B4965A",
+    label: "Timeout",
+    means: "No confirmation arrived from the downstream system within the window.",
+    next: "Mark the state as unknown and verify before retrying or closing.",
+    neverMeans: "That the message succeeded or failed automatically.",
   },
   {
     id: "reversal",
-    title: "Reversal request",
-    description: "Asked for — decided by the responsible party.",
-    barColor: "#34243D",
+    label: "Reversal request",
+    means: "An authorized requester has asked to unwind a prior step.",
+    next: "Route to the licensed external institution that controls settlement.",
+    neverMeans: "That a completed trade or transfer has already been undone.",
   },
   {
     id: "mismatch",
-    title: "Mismatch",
-    description: "Records disagree; flagged for reconciliation.",
-    barColor: "#9A3E1C",
+    label: "Mismatch",
+    means: "Expected fields and external confirmations do not align.",
+    next: "Isolate the record cleanly with both versions preserved for reconciliation.",
+    neverMeans: "That either side should silently overwrite the other.",
   },
   {
-    id: "manual",
-    title: "Manual review",
-    description: "A person examines and decides.",
-    barColor: "#08111F",
+    id: "review",
+    label: "Manual review",
+    means: "An exception triggered a mandatory human check before proceeding.",
+    next: "Record who reviewed the context and what decision was logged.",
+    neverMeans: "Automatic approval after a delay.",
   },
   {
     id: "escalation",
-    title: "Escalation",
-    description: "Raised to the accountable owner.",
-    barColor: "#08111F",
+    label: "Escalation",
+    means: "A conflict, risk limit or repeated failure requires senior oversight.",
+    next: "Transfer ownership with full evidence to the accountable governance lead.",
+    neverMeans: "That accountability leaves the named legal entity.",
   },
-] as const;
+];
 
-export const STATUS_SEMANTICS = [
+export const MOMENT_STAGES: MomentStageCard[] = [
   {
-    word: "Received",
-    meaning: "It arrived.",
-    badge: "Workflow",
-    badgeWidthClass: "w-[88.93px]",
+    title: "1. Requested",
+    description: "Someone has asked.",
+    notYet: "Not yet: approved",
   },
   {
-    word: "Validated",
-    meaning: "It passed checks.",
-    badge: "Workflow",
-    badgeWidthClass: "w-[88.93px]",
+    title: "2. Received",
+    description: "The message arrived.",
+    notYet: "Not yet: checked",
   },
   {
-    word: "Accepted",
-    meaning: "A party agreed to act.",
-    badge: "Responsible party",
-    badgeWidthClass: "w-[146.41px]",
+    title: "3. Validated",
+    description: "It passed the stated\nchecks.",
+    notYet: "Not yet: agreed to",
   },
   {
-    word: "Executed",
-    meaning: "The action happened.",
-    badge: "Authorized party",
-    badgeWidthClass: "w-[141.89px]",
+    title: "4. Accepted",
+    description: "The responsible\nparty agreed to act.",
+    notYet: "Not yet: executed",
+    highlightedBg: true,
   },
   {
-    word: "Settled",
-    meaning: "Obligations were finally discharged.",
-    badge: "Authorized party",
-    badgeWidthClass: "w-[141.89px]",
+    title: "5. Processing",
+    description: "Work is under way\noutside.",
+    notYet: "Not yet: finished",
   },
-] as const;
+  {
+    title: "6. Confirmed",
+    description: "The responsible\nparty sent its answer.",
+    notYet: "Not yet: matched",
+  },
+  {
+    title: "7. Reconciled",
+    description: "Records on both\nsides agree.",
+    notYet: "Not a new promise",
+  },
+];
 
-export const RECONCILIATION_LEGEND = [
+export const RECONCILIATION_ROWS: ReconciliationResultRow[] = [
   {
-    label: "Matched",
-    description: "— confirmation and evidence agree.",
-    bg: "#EAF3EC",
-    border: "#2F5A3F",
+    key: "matched",
+    title: "Matched",
+    description: "Both records agree, and the evidence is attached.",
+    statusLabel: "Closed",
   },
   {
-    label: "Adjusted",
-    description: "— matched after a recorded correction.",
-    bg: "#FBF6EC",
-    border: "#B4965A",
+    key: "adjusted",
+    title: "Adjusted",
+    description: "A difference was explained, approved and added as a new version.",
+    statusLabel: "Closed with note",
   },
   {
-    label: "Unresolved",
-    description: "— kept open for review — never forced.",
-    bg: "#FFF8F4",
-    border: "#9A3E1C",
+    key: "missing",
+    title: "Missing",
+    description: "One side has no confirmation yet, so someone asks for it.",
+    statusLabel: "Open",
   },
-] as const;
+  {
+    key: "unresolved",
+    title: "Unresolved",
+    description: "The records disagree. A named owner keeps the case until it is resolved.",
+    statusLabel: "Open",
+  },
+];
 
-export const GOVERNANCE_ITEMS = [
-  {
-    id: "legal",
-    title: "Legal-entity accountability",
-    description: "Every action maps to an accountable legal entity.",
-  },
-  {
-    id: "language",
-    title: "Controlled product language",
-    description: "No wording that implies a licensed service.",
-  },
-  {
-    id: "licensing",
-    title: "Licensing review",
-    description: "Required before any regulated capability is described as available.",
-  },
-  {
-    id: "human",
-    title: "Human accountability",
-    description: "No automatic regulated decision is asserted.",
-  },
-] as const;
+export const NOT_DO_ROLES: string[] = [
+  "Broker-dealer",
+  "Exchange",
+  "Bank",
+  "Custodian",
+  "Asset manager",
+  "Execution service",
+];
 
-export const DESIGN_PRINCIPLES = [
+export const BOUNDARY_NOTES: { title: string; description: string }[] = [
   {
-    id: "privilege",
+    title: "Named legal accountability",
+    description: "Each regulated step belongs to a specific, authorized legal entity.",
+  },
+  {
+    title: "Careful product language",
+    description:
+      "Words such as “executed” or “settled” are used only when the\nresponsible party says so.",
+  },
+  {
+    title: "Review before any claim",
+    description:
+      "Licensing is reviewed for each country. Rules are never assumed to be\nthe same everywhere.",
+  },
+];
+
+export const SECURITY_PRINCIPLES: SecurityPrincipleItem[] = [
+  {
+    key: "least",
     title: "Least privilege",
-    description: "Access limited to what each role needs.",
+    description: "People get only the\naccess their job needs.",
+    tallBottom: true,
   },
   {
-    id: "tamper",
+    key: "tamper",
     title: "Tamper resistance",
-    description: "Records protected from silent change.",
+    description: "Changes should be hard\nto hide and easy to\ntrace.",
   },
   {
-    id: "retention",
+    key: "retention",
     title: "Retention",
-    description: "Kept as long as rules require — no longer.",
+    description: "Records are kept for an\nagreed time, then\nremoved.",
   },
   {
-    id: "logging",
+    key: "logging",
     title: "Logging",
-    description: "Actions logged without exposing sensitive data.",
+    description: "Important actions leave a\nclear trail.",
+    tallBottom: true,
   },
   {
-    id: "segregation",
+    key: "segregation",
     title: "Segregation",
-    description: "Environments and tenants kept apart.",
+    description: "Each institution’s\ninformation stays\nseparate.",
   },
   {
-    id: "recovery",
-    title: "Recovery design",
-    description: "Tested paths back to a known good state.",
+    key: "recovery",
+    title: "Recovery",
+    description: "Plan and test how to get\nback to a known state.",
+    tallBottom: true,
   },
-] as const;
+];
 
-export const ADOPTION_STEPS = [
+export const READINESS_STEPS: ReadinessStepCard[] = [
   {
-    num: "01",
-    title: "Stakeholders",
-    description: "Operations, technology, risk and legal involved early.",
+    num: "1",
+    title: "Bring people together",
+    description: "Agree who owns operations,\nrisk, technology and legal\ndecisions.",
+    image: "/images/transaction-enablement-infrastructure/place-01.webp",
+    alt: "Colleagues with laptops around a table",
   },
   {
-    num: "02",
-    title: "Process mapping",
-    description: "Current workflows and owners documented.",
+    num: "2",
+    title: "Map the process",
+    description: "Draw today’s steps, handoffs\nand exceptions before changing\nany.",
+    image: "/images/transaction-enablement-infrastructure/place-02.webp",
+    alt: "A map covered with a camera, passport and coffee",
+    offsetDown: true,
   },
   {
-    num: "03",
-    title: "Legal & security assessment",
-    description: "Regulatory and security reviews completed.",
+    num: "3",
+    title: "Assess legal and\nsecurity needs",
+    description: "Let the right experts review the\nscope, data and controls.",
+    image: "/images/transaction-enablement-infrastructure/place-03.webp",
+    alt: "Hands making notes beside a laptop",
   },
   {
-    num: "04",
-    title: "Contracts",
-    description: "Roles and responsibilities agreed in writing.",
+    num: "4",
+    title: "Agree the contracts",
+    description: "Write down responsibilities, data\nrights and exit terms.",
+    image: "/images/transaction-enablement-infrastructure/place-04.webp",
+    alt: "A person about to write on a notepad",
+    offsetDown: true,
   },
   {
-    num: "05",
-    title: "Change management",
-    description: "Teams prepared, with fallback plans.",
+    num: "5",
+    title: "Manage the change",
+    description: "Train people, start small and set\ndates to review progress.",
+    image: "/images/transaction-enablement-infrastructure/place-05.webp",
+    alt: "Calendar pages and a watch on a dark desk",
   },
-] as const;
+];
 
-export const FAQS = [
+export const WHY_PORTFOLIO_POINTS: {
+  key: "workflows" | "evidence" | "patience";
+  lead: string;
+  body: string;
+}[] = [
+  {
+    key: "workflows",
+    lead: "It sits beneath many workflows.",
+    body: " The same careful\npatterns can help in more than one place.",
+  },
+  {
+    key: "evidence",
+    lead: "It is built on evidence.",
+    body: " That matches how we want\nevery business to work.",
+  },
+  {
+    key: "patience",
+    lead: "It rewards patience.",
+    body: " Trust in controls grows over\nyears, not quarters.",
+  },
+];
+
+export const PARTNER_HAVE_READY: string[] = [
+  "Your organization and role",
+  "A short, high-level summary",
+  "The workflow problem you see",
+];
+
+export const PARTNER_NEVER_SEND: string[] = [
+  "Transaction IDs or statements",
+  "Customer documents",
+  "Passwords, keys or account details",
+];
+
+export const TEI_FAQS: FaqEntry[] = [
   {
     question: "Does Zoiko Markets execute or settle transactions?",
     answer:
-      "No. This page describes a strategic holding-company focus. It does not establish Zoiko Markets as an execution, clearing or settlement service.",
+      "No. This page describes a strategic holding-company focus. It does not establish Zoiko\nMarkets as an execution, clearing or settlement service.",
   },
   {
     question: "What does transaction enablement mean here?",
     answer:
-      "Proposed control, orchestration, integration and evidence layers around workflows, subject to institutional and regulatory governance.",
+      "It refers to the surrounding controls, orchestration, integration and evidence layers that support governed workflows while regulated execution stays with appropriately authorized institutions.",
   },
   {
     question: "Does an acknowledgement mean a transaction settled?",
     answer:
-      "No. Delivery, validation, acceptance, execution and settlement are separate outcomes owned by responsible parties.",
+      "No. Acknowledgement confirms receipt or an external reply only. Settlement or execution can only be confirmed by the authorized external institution.",
   },
   {
     question: "Are live APIs or counterparties available?",
     answer:
-      "This page does not verify any deployed connector, venue connection or API; activation requires signed evidence.",
+      "No. This page presents proposed design models and strategic portfolio direction. No live APIs, connections or operating services are claimed here.",
   },
   {
     question: "Who controls permissions and transaction data?",
     answer:
-      "Responsible institutions and contractual rights-holders determine access, permissions and authoritative records.",
+      "Each institution and data steward retains control over its own permissions, licensing and records, with segregation between organizations.",
   },
   {
     question: "Can financial institutions explore collaboration?",
     answer:
-      "Potential partners may use a verified and staffed corporate inquiry channel only when approved and published.",
+      "Zoiko Markets welcomes future conversations once its approved contact route opens. In the meantime, no online inquiry intake is active.",
   },
   {
     question: "What happens when a workflow fails?",
     answer:
-      "Conceptual patterns distinguish rejects, holds, timeouts, duplicates and unresolved reconciliation; none guarantees downstream resolution.",
+      "Failure states (such as Reject, Hold, Duplicate, Timeout, Mismatch or Escalation) stop automation safely, preserve prior records and assign a named owner.",
   },
   {
     question: "Can AI approve transactions?",
     answer:
-      "No automatic regulated decision is asserted. Any proposed assistance requires human accountability and governance.",
+      "No. Governance and approval checks always require explicit authorization from named rules and accountable human or legal-entity owners.",
   },
-] as const;
+];
 
-export const RELATED_CARDS = [
+export const RELATED_FOCUS_AREAS: RelatedFocusItem[] = [
   {
     title: "Market Infrastructure",
-    subtitle: "Infrastructure · 01",
-    href: "/focus-areas-infrastructure-adjacent-market-services",
-    image: "/images/transaction-enablement-infrastructure/related-01.webp",
+    description: "The connective layer beneath\nmarkets",
+    href: "/market-infrastructure",
+    image: "/images/transaction-enablement-infrastructure/rel-01.webp",
+    alt: "A lit bridge over a calm river at dusk",
   },
   {
     title: "Market Connectivity",
-    subtitle: "Linking participants, venues and data",
-    href: "/focus-areas-infrastructure-adjacent-market-services",
-    image: "/images/transaction-enablement-infrastructure/related-02.webp",
+    description: "See: one gateway in, one clear way\nthrough",
+    href: "#gateway",
+    image: "/images/transaction-enablement-infrastructure/rel-02.webp",
+    alt: "Light trails flowing through a city at night",
   },
   {
-    title: "Trading & Workflow Technology",
-    subtitle: "Focus area",
-    href: "/research-and-discovery",
-    image: "/images/transaction-enablement-infrastructure/related-03.webp",
+    title: "Trading & Workflow\nTechnology",
+    description: "See: seven steps, from request to\nreconciliation",
+    href: "#the-model",
+    image: "/images/transaction-enablement-infrastructure/rel-03.webp",
+    alt: "A person working at a laptop on a wooden desk",
   },
   {
     title: "Portfolio Mandate",
-    subtitle: "Our approach",
-    href: "/our-approach-overview",
-    image: "/images/transaction-enablement-infrastructure/related-04.webp",
+    description: "See: why this belongs in our\nportfolio",
+    href: "#why-portfolio",
+    image: "/images/transaction-enablement-infrastructure/rel-04.webp",
+    alt: "A long wooden pier reaching into still water",
   },
-] as const;
-
-export const PUBLICATION_RECORD = [
-  { term: "Document", description: "ZM-FA-INF-02", widthClass: "lg:w-[131.2px]" },
-  { term: "Route", description: "Pending approval", widthClass: "lg:w-[149.19px]" },
-  { term: "Evidence review", description: "Pending", widthClass: "lg:w-[149.59px]" },
-  { term: "Status", description: "Prepared for approval — not live", widthClass: "lg:w-[244.36px]" },
-  { term: "Content version", description: "v1.0 draft", widthClass: "lg:w-[153.43px]" },
-] as const;
+];

@@ -1,600 +1,514 @@
 import React from "react";
+import type {
+  FailureProblemItem,
+  HeroQuadTile,
+  ReconciliationResultRow,
+  SecurityPrincipleItem,
+} from "./data";
 
-export function ButtonArrowIcon({ className = "w-4 h-4 shrink-0" }: { className?: string }) {
+export function HeroNoticeIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
       <path
-        d="M3.33301 8H12.6663M8.66634 4L12.6663 8L8.66634 12"
-        stroke="currentColor"
-        strokeWidth="1.33333"
+        d="M12 16V12M12 8H12.01M2 12C2 14.6522 3.05357 17.1957 4.92893 19.0711C6.8043 20.9464 9.34784 22 12 22C14.6522 22 17.1957 20.9464 19.0711 19.0711C20.9464 17.1957 22 14.6522 22 12C22 9.34784 20.9464 6.8043 19.0711 4.92893C17.1957 3.05357 14.6522 2 12 2C9.34784 2 6.8043 3.05357 4.92893 4.92893C3.05357 6.8043 2 9.34784 2 12Z"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
+        stroke="#E3CB97"
       />
     </svg>
   );
 }
 
-export function RelatedArrowIcon({ className = "w-5 h-5 shrink-0" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M4.16602 10H15.8327M10.8327 15L15.8327 10L10.8327 5"
-        stroke="#1F2925"
-        strokeWidth="1.33333"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function FoundationIcon({ id, className = "w-7 h-7" }: { id: string; className?: string }) {
-  switch (id) {
+export function HeroQuadIcon({ type }: { type: HeroQuadTile["key"] }) {
+  switch (type) {
     case "control":
       return (
-        <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M13.9993 3.5L4.66602 7V14C4.66602 19.8333 8.74935 23.3333 13.9993 24.5C19.2493 23.3333 23.3327 19.8333 23.3327 14V7L13.9993 3.5Z"
-            stroke="#F7F8F3"
-            strokeWidth="1.86667"
+            d="M8.25033 10.9991L10.0837 12.8324L13.7503 9.16578M18.3337 11.9158C18.3337 16.4991 15.1253 18.7908 11.312 20.1199C11.1123 20.1876 10.8954 20.1844 10.6978 20.1108C6.87533 18.7908 3.66699 16.4991 3.66699 11.9158V5.49911C3.66699 5.25599 3.76357 5.02284 3.93548 4.85093C4.10739 4.67902 4.34054 4.58244 4.58366 4.58244C6.41699 4.58244 8.70866 3.48244 10.3037 2.08911C10.4979 1.92319 10.7449 1.83203 11.0003 1.83203C11.2558 1.83203 11.5028 1.92319 11.697 2.08911C13.3012 3.49161 15.5837 4.58244 17.417 4.58244C17.6601 4.58244 17.8933 4.67902 18.0652 4.85093C18.2371 5.02284 18.3337 5.25599 18.3337 5.49911V11.9158Z"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
     case "orchestration":
       return (
-        <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M5.25 3.5H9.91667C10.8832 3.5 11.6667 4.2835 11.6667 5.25V8.75C11.6667 9.7165 10.8832 10.5 9.91667 10.5H5.25C4.2835 10.5 3.5 9.7165 3.5 8.75V5.25C3.5 4.2835 4.2835 3.5 5.25 3.5Z"
-            stroke="#1F2925"
-            strokeWidth="1.86667"
+            d="M6.41667 10.0833V13.75C6.41667 14.2362 6.60982 14.7025 6.95364 15.0464C7.29745 15.3902 7.76377 15.5833 8.25 15.5833H11.9167M4.58333 2.75H8.25C8.73623 2.75 9.20255 2.94315 9.54636 3.28697C9.89018 3.63079 10.0833 4.0971 10.0833 4.58333V8.25C10.0833 8.73623 9.89018 9.20255 9.54636 9.54636C9.20255 9.89018 8.73623 10.0833 8.25 10.0833H4.58333C4.0971 10.0833 3.63079 9.89018 3.28697 9.54636C2.94315 9.20255 2.75 8.73623 2.75 8.25V4.58333C2.75 4.0971 2.94315 3.63079 3.28697 3.28697C3.63079 2.94315 4.0971 2.75 4.58333 2.75ZM13.75 11.9167H17.4167C17.9029 11.9167 18.3692 12.1098 18.713 12.4536C19.0568 12.7975 19.25 13.2638 19.25 13.75V17.4167C19.25 17.9029 19.0568 18.3692 18.713 18.713C18.3692 19.0568 17.9029 19.25 17.4167 19.25H13.75C13.2638 19.25 12.7975 19.0568 12.4536 18.713C12.1098 18.3692 11.9167 17.9029 11.9167 17.4167V13.75C11.9167 13.2638 12.1098 12.7975 12.4536 12.4536C12.7975 12.1098 13.2638 11.9167 13.75 11.9167Z"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path
-            d="M18.084 17.5H22.7507C23.7171 17.5 24.5007 18.2835 24.5007 19.25V22.75C24.5007 23.7165 23.7171 24.5 22.7507 24.5H18.084C17.1175 24.5 16.334 23.7165 16.334 22.75V19.25C16.334 18.2835 17.1175 17.5 18.084 17.5Z"
-            stroke="#1F2925"
-            strokeWidth="1.86667"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.58398 10.5V15.1667C7.58398 16.0949 7.95273 16.9852 8.60911 17.6415C9.26549 18.2979 10.1557 18.6667 11.084 18.6667H16.334"
-            stroke="#1F2925"
-            strokeWidth="1.86667"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
     case "integration":
       return (
-        <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M10.5 2.33398V9.33398M17.5 2.33398V9.33398M7 9.33398H21V14.0007C21 15.8572 20.2625 17.6376 18.9497 18.9504C17.637 20.2632 15.8565 21.0007 14 21.0007C12.1435 21.0007 10.363 20.2632 9.05025 18.9504C7.7375 17.6376 7 15.8572 7 14.0007V9.33398Z"
-            stroke="#F7F8F3"
-            strokeWidth="1.86667"
+            d="M10.0835 5.49899L11.4585 4.12399C12.1029 3.52077 12.9078 3.11646 13.7765 2.95964C14.6451 2.80282 15.5405 2.90015 16.3552 3.23995C17.1698 3.57976 17.869 4.14757 18.3688 4.87515C18.8685 5.60274 19.1475 6.45916 19.1723 7.34149C19.1734 8.53617 18.708 9.68407 17.8752 10.5407L16.5002 11.9157M11.9169 16.499L10.5419 17.874C9.89748 18.4772 9.0926 18.8815 8.22396 19.0383C7.35533 19.1952 6.45988 19.0978 5.64523 18.758C4.83058 18.4182 4.13137 17.8504 3.63164 17.1228C3.1319 16.3952 2.85289 15.5388 2.82813 14.6565C2.82702 13.4618 3.29243 12.3139 4.12521 11.4573L5.50021 10.0823M8.25021 13.749L13.7502 8.24899"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path
-            d="M14 21V25.6667"
-            stroke="#F7F8F3"
-            strokeWidth="1.86667"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
     case "evidence":
-    default:
       return (
-        <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M16.334 3.5H8.16732C7.54848 3.5 6.95499 3.74583 6.5174 4.18342C6.07982 4.621 5.83398 5.21449 5.83398 5.83333V22.1667C5.83398 22.7855 6.07982 23.379 6.5174 23.8166C6.95499 24.2542 7.54848 24.5 8.16732 24.5H19.834C20.4528 24.5 21.0463 24.2542 21.4839 23.8166C21.9215 23.379 22.1673 22.7855 22.1673 22.1667V9.33333L16.334 3.5Z"
-            stroke="#1F2925"
-            strokeWidth="1.86667"
+            d="M13.7497 11H9.16634M13.7497 7.33333H9.16634M17.4163 15.5833V4.58333C17.4163 4.0971 17.2232 3.63079 16.8794 3.28697C16.5356 2.94315 16.0692 2.75 15.583 2.75H3.66634M17.4163 15.5833H19.2497C19.4928 15.5833 19.7259 15.6799 19.8979 15.8518C20.0698 16.0237 20.1663 16.2569 20.1663 16.5V17.4167C20.1663 17.9029 19.9732 18.3692 19.6294 18.713C19.2856 19.0568 18.8192 19.25 18.333 19.25H7.33301M17.4163 15.5833H10.083C9.83989 15.5833 9.60674 15.6799 9.43483 15.8518C9.26292 16.0237 9.16634 16.2569 9.16634 16.5V17.4167C9.16634 17.9029 8.97319 18.3692 8.62937 18.713C8.28555 19.0568 7.81924 19.25 7.33301 19.25M3.66634 2.75C4.15257 2.75 4.61889 2.94315 4.9627 3.28697C5.30652 3.63079 5.49967 4.0971 5.49967 4.58333V7.33333M3.66634 2.75C3.18011 2.75 2.7138 2.94315 2.36998 3.28697C2.02616 3.63079 1.83301 4.0971 1.83301 4.58333V6.41667C1.83301 6.65978 1.92958 6.89294 2.10149 7.06485C2.2734 7.23676 2.50656 7.33333 2.74967 7.33333H5.49967M7.33301 19.25C6.84678 19.25 6.38046 19.0568 6.03665 18.713C5.69283 18.3692 5.49967 17.9029 5.49967 17.4167V7.33333"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path
-            d="M16.3333 3.5V9.33333H22.1667M10.5 15.1667H17.5M10.5 19.8333H15.1667"
-            stroke="#1F2925"
-            strokeWidth="1.86667"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
   }
 }
 
-export function ScopeRestrictionIcon({ className = "w-5 h-5 shrink-0" }: { className?: string }) {
+export function JumpArrowIcon() {
   return (
-    <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
       <path
-        d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z"
-        stroke="#9A3E1C"
-        strokeWidth="1.33333"
+        d="M1.5 9C1.5 10.9891 2.29018 12.8968 3.6967 14.3033C5.10322 15.7098 7.01088 16.5 9 16.5C10.9891 16.5 12.8968 15.7098 14.3033 14.3033C15.7098 12.8968 16.5 10.9891 16.5 9C16.5 7.01088 15.7098 5.10322 14.3033 3.6967C12.8968 2.29018 10.9891 1.5 9 1.5C7.01088 1.5 5.10322 2.29018 3.6967 3.6967C2.29018 5.10322 1.5 7.01088 1.5 9ZM12.18 5.82L10.827 9.87825C10.7534 10.0992 10.6293 10.2999 10.4646 10.4646C10.2999 10.6293 10.0992 10.7534 9.87825 10.827L5.82 12.18L7.173 8.12175C7.24664 7.90081 7.37071 7.70006 7.53538 7.53538C7.70006 7.37071 7.90081 7.24664 8.12175 7.173L12.18 5.82Z"
+        strokeWidth="1.28333"
         strokeLinecap="round"
         strokeLinejoin="round"
-      />
-      <path
-        d="M4.66602 4.66602L15.3327 15.3327"
-        stroke="#9A3E1C"
-        strokeWidth="1.33333"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        stroke="#7A602C"
       />
     </svg>
   );
 }
 
-export function PatternDiagram({ id }: { id: string }) {
+export function InfoCircleIcon({ stroke = "#7A602C" }: { stroke?: string }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M10.0003 13.3346V10.0013M10.0003 6.66797H10.0087M1.66699 10.0013C1.66699 12.2114 2.54497 14.3311 4.10777 15.8939C5.67057 17.4567 7.79019 18.3346 10.0003 18.3346C12.2105 18.3346 14.3301 17.4567 15.8929 15.8939C17.4557 14.3311 18.3337 12.2114 18.3337 10.0013C18.3337 7.79116 17.4557 5.67155 15.8929 4.10875C14.3301 2.54594 12.2105 1.66797 10.0003 1.66797C7.79019 1.66797 5.67057 2.54594 4.10777 4.10875C2.54497 5.67155 1.66699 7.79116 1.66699 10.0013Z"
+        strokeWidth="1.41667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke={stroke}
+      />
+    </svg>
+  );
+}
+
+export function AvailableNoneIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M7.50033 12.5013L12.5003 7.5013M1.66699 10.0013C1.66699 12.2114 2.54497 14.3311 4.10777 15.8939C5.67057 17.4567 7.79019 18.3346 10.0003 18.3346C12.2105 18.3346 14.3301 17.4567 15.8929 15.8939C17.4557 14.3311 18.3337 12.2114 18.3337 10.0013C18.3337 7.79116 17.4557 5.67155 15.8929 4.10875C14.3301 2.54594 12.2105 1.66797 10.0003 1.66797C7.79019 1.66797 5.67057 2.54594 4.10777 4.10875C2.54497 5.67155 1.66699 7.79116 1.66699 10.0013Z"
+        strokeWidth="1.41667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#E3CB97"
+      />
+    </svg>
+  );
+}
+
+export function RoleOwnerIcon() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M7.91634 9.5H11.083M7.91634 6.33333H11.083M11.083 16.625V14.25C11.083 13.8301 10.9162 13.4273 10.6193 13.1304C10.3223 12.8335 9.9196 12.6667 9.49967 12.6667C9.07975 12.6667 8.67702 12.8335 8.38009 13.1304C8.08316 13.4273 7.91634 13.8301 7.91634 14.25V16.625M4.74967 7.91667H3.16634C2.74642 7.91667 2.34369 8.08348 2.04676 8.38041C1.74982 8.67735 1.58301 9.08007 1.58301 9.5V15.0417C1.58301 15.4616 1.74982 15.8643 2.04676 16.1613C2.34369 16.4582 2.74642 16.625 3.16634 16.625H15.833C16.2529 16.625 16.6557 16.4582 16.9526 16.1613C17.2495 15.8643 17.4163 15.4616 17.4163 15.0417V7.125C17.4163 6.70507 17.2495 6.30235 16.9526 6.00541C16.6557 5.70848 16.2529 5.54167 15.833 5.54167H14.2497M4.74967 16.625V3.95833C4.74967 3.53841 4.91649 3.13568 5.21342 2.83875C5.51035 2.54181 5.91308 2.375 6.33301 2.375H12.6663C13.0863 2.375 13.489 2.54181 13.7859 2.83875C14.0829 3.13568 14.2497 3.53841 14.2497 3.95833V16.625"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#7A602C"
+      />
+    </svg>
+  );
+}
+
+export function EntitlementStatusIcon({ passes }: { passes: boolean }) {
+  if (passes) {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+        <path
+          d="M16 9L10.5 14.5L8 12M2 12C2 14.6522 3.05357 17.1957 4.92893 19.0711C6.8043 20.9464 9.34784 22 12 22C14.6522 22 17.1957 20.9464 19.0711 19.0711C20.9464 17.1957 22 14.6522 22 12C22 9.34784 20.9464 6.8043 19.0711 4.92893C17.1957 3.05357 14.6522 2 12 2C9.34784 2 6.8043 3.05357 4.92893 4.92893C3.05357 6.8043 2 9.34784 2 12Z"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          stroke="#176447"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M15 9L9 15M9 9L15 15M2 12C2 14.6522 3.05357 17.1957 4.92893 19.0711C6.8043 20.9464 9.34784 22 12 22C14.6522 22 17.1957 20.9464 19.0711 19.0711C20.9464 17.1957 22 14.6522 22 12C22 9.34784 20.9464 6.8043 19.0711 4.92893C17.1957 3.05357 14.6522 2 12 2C9.34784 2 6.8043 3.05357 4.92893 4.92893C3.05357 6.8043 2 9.34784 2 12Z"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#8A2F2F"
+      />
+    </svg>
+  );
+}
+
+export function FailureProblemIcon({ id, active }: { id: FailureProblemItem["id"]; active: boolean }) {
+  const stroke = active ? "#E3CB97" : "#7A602C";
   switch (id) {
-    case "rule-checks":
+    case "reject":
       return (
-        <svg viewBox="0 0 270 80" fill="none" className="w-[270px] max-w-full h-[80px]" aria-hidden="true">
-          <path d="M35 25H75V55H35V25Z" strokeWidth="1.4" stroke="#34243D" />
-          <path d="M75 40H105" strokeWidth="1.4" stroke="#34243D" />
-          <path d="M105 20L135 40L105 60V20Z" strokeWidth="1.4" stroke="#34243D" />
-          <path d="M135 40H165" strokeWidth="1.4" stroke="#34243D" />
-          <path d="M165 25H205V55H165V25Z" strokeWidth="1.4" stroke="#34243D" />
-          <path d="M180 40L185 45L195 35" strokeWidth="1.4" stroke="#B4965A" />
-        </svg>
-      );
-    case "sequencing":
-      return (
-        <svg viewBox="0 0 246 80" fill="none" className="w-[246px] max-w-full h-[80px]" aria-hidden="true">
-          {[1, 2, 3, 4].map((step, i) => {
-            const x = 22.6 + i * 52;
-            return (
-              <g key={step}>
-                <rect x={x} y={28} width={36} height={24} stroke="#34243D" strokeWidth="1.4" />
-                <text
-                  x={x + 18}
-                  y={44}
-                  textAnchor="middle"
-                  fill="#34243D"
-                  fontSize="10"
-                  fontFamily="Inter, sans-serif"
-                >
-                  {step}
-                </text>
-                {i < 3 && (
-                  <line x1={x + 36} y1={40} x2={x + 52} y2={40} stroke="#B4965A" strokeWidth="1.4" />
-                )}
-              </g>
-            );
-          })}
-        </svg>
-      );
-    case "handoffs":
-      return (
-        <svg viewBox="0 0 246 80" fill="none" className="w-[246px] max-w-full h-[80px]" aria-hidden="true">
-          <rect x="34.6" y="22" width="36" height="36" stroke="#34243D" strokeWidth="1.4" />
-          <text x="52.6" y="43" textAnchor="middle" fill="#34243D" fontSize="9" fontFamily="Inter, sans-serif">
-            FROM
-          </text>
-          <line x1="70.6" y1="40" x2="174.6" y2="40" stroke="#B4965A" strokeWidth="1.4" />
-          <polyline
-            points="164.6,34 174.6,40 164.6,46"
-            stroke="#B4965A"
-            strokeWidth="1.4"
-            fill="none"
-          />
-          <rect x="174.6" y="22" width="36" height="36" stroke="#34243D" strokeWidth="1.4" />
-          <text x="192.6" y="43" textAnchor="middle" fill="#34243D" fontSize="9" fontFamily="Inter, sans-serif">
-            TO
-          </text>
-        </svg>
-      );
-    case "separation":
-    default:
-      return (
-        <svg viewBox="0 0 246 80" fill="none" className="w-[246px] max-w-full h-[80px]" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M84.5996 30C84.5996 36.6274 79.227 42 72.5996 42C65.9722 42 60.5996 36.6274 60.5996 30C60.5996 23.3726 65.9722 18 72.5996 18C79.227 18 84.5996 23.3726 84.5996 30Z"
-            strokeWidth="1.4"
-            stroke="#34243D"
-          />
-          <path
-            d="M52.5996 70C52.5996 65.2261 54.7067 60.6477 58.4575 57.2721C62.2082 53.8964 67.2953 52 72.5996 52C77.9039 52 82.991 53.8964 86.7417 57.2721C90.4925 60.6477 92.5996 65.2261 92.5996 70"
-            strokeWidth="1.4"
-            stroke="#34243D"
-          />
-          <path
-            d="M184.6 30C184.6 36.6274 179.227 42 172.6 42C165.972 42 160.6 36.6274 160.6 30C160.6 23.3726 165.972 18 172.6 18C179.227 18 184.6 23.3726 184.6 30Z"
-            strokeWidth="1.4"
-            stroke="#34243D"
-          />
-          <path
-            d="M152.6 70C152.6 65.2261 154.707 60.6477 158.457 57.2721C162.208 53.8964 167.295 52 172.6 52C177.904 52 182.991 53.8964 186.742 57.2721C190.492 60.6477 192.6 65.2261 192.6 70"
-            strokeWidth="1.4"
-            stroke="#34243D"
-          />
-          <path
-            d="M122.6 10V12M122.6 74V72M122.6 16V20M122.6 24V28M122.6 32V36M122.6 40V44M122.6 48V52M122.6 56V60M122.6 64V68"
-            strokeWidth="1.4"
-            stroke="#B4965A"
+            d="M4.51786 4.51689C6.23695 2.7978 8.56852 1.83203 10.9997 1.83203C13.4308 1.83203 15.7624 2.7978 17.4815 4.51689C19.2006 6.23597 20.1663 8.56755 20.1663 10.9987C20.1663 13.4298 19.2006 15.7614 17.4815 17.4805C15.7624 19.1996 13.4308 20.1654 10.9997 20.1654C8.56852 20.1654 6.23695 19.1996 4.51786 17.4805C2.79878 15.7614 1.83301 13.4298 1.83301 10.9987C1.83301 8.56755 2.79878 6.23597 4.51786 4.51689ZM4.51786 4.51689L17.4805 17.4804"
+            strokeWidth="1.55833"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke={stroke}
           />
         </svg>
       );
-  }
-}
-
-export function LedgerNoteIcon({ className = "w-4 h-5 shrink-0" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 20" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M14 10C14 13.3137 11.3137 16 8 16C4.68629 16 2 13.3137 2 10C2 6.68629 4.68629 4 8 4C11.3137 4 14 6.68629 14 10Z"
-        stroke="#8A6E35"
-        strokeWidth="1.06667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M8 9.33398V12.6673M8 7.33398H8.00667"
-        stroke="#8A6E35"
-        strokeWidth="1.06667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function IntegrationFeatureIcon({ id, className = "w-[30px] h-12 shrink-0" }: { id: string; className?: string }) {
-  switch (id) {
-    case "connectors":
+    case "hold":
       return (
-        <svg viewBox="0 0 30 48" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M11.25 3.98828V15.9508M18.75 3.98828V15.9508M7.5 15.9508H22.5V23.9258C22.5 27.0984 21.7098 30.1411 20.3033 32.3845C18.8968 34.628 16.9891 35.8883 15 35.8883C13.0109 35.8883 11.1032 34.628 9.6967 32.3845C8.29018 30.1411 7.5 27.0984 7.5 23.9258V15.9508Z"
-            stroke="#B4965A"
-            strokeWidth="2"
+            d="M13.7497 2.75H16.4997C16.7428 2.75 16.9759 2.84658 17.1479 3.01849C17.3198 3.19039 17.4163 3.42355 17.4163 3.66667V18.3333C17.4163 18.5764 17.3198 18.8096 17.1479 18.9815C16.9759 19.1534 16.7428 19.25 16.4997 19.25H13.7497C13.5066 19.25 13.2734 19.1534 13.1015 18.9815C12.9296 18.8096 12.833 18.5764 12.833 18.3333V3.66667C12.833 3.42355 12.9296 3.19039 13.1015 3.01849C13.2734 2.84658 13.5066 2.75 13.7497 2.75ZM5.49967 2.75H8.24967C8.49279 2.75 8.72595 2.84658 8.89786 3.01849C9.06976 3.19039 9.16634 3.42355 9.16634 3.66667V18.3333C9.16634 18.5764 9.06976 18.8096 8.89786 18.9815C8.72595 19.1534 8.49279 19.25 8.24967 19.25H5.49967C5.25656 19.25 5.0234 19.1534 4.85149 18.9815C4.67959 18.8096 4.58301 18.5764 4.58301 18.3333V3.66667C4.58301 3.42355 4.67959 3.19039 4.85149 3.01849C5.0234 2.84658 5.25656 2.75 5.49967 2.75Z"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path d="M15 35.8867V43.8617" stroke="#B4965A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "gateway":
-      return (
-        <svg viewBox="0 0 30 48" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M6.25 7.97461H23.75C25.1307 7.97461 26.25 9.75987 26.25 11.9621V17.9434C26.25 20.1456 25.1307 21.9309 23.75 21.9309H6.25C4.86929 21.9309 3.75 20.1456 3.75 17.9434V11.9621C3.75 9.75987 4.86929 7.97461 6.25 7.97461Z"
-            stroke="#B4965A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M6.25 25.918H23.75C25.1307 25.918 26.25 27.7032 26.25 29.9055V35.8867C26.25 38.089 25.1307 39.8742 23.75 39.8742H6.25C4.86929 39.8742 3.75 38.089 3.75 35.8867V29.9055C3.75 27.7032 4.86929 25.918 6.25 25.918Z"
-            stroke="#B4965A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M8.75 14.9531H8.7625M8.75 32.8969H8.7625" stroke="#B4965A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "mapping":
-      return (
-        <svg viewBox="0 0 30 48" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M5.625 5.98047H10.625C11.6605 5.98047 12.5 7.31942 12.5 8.97109V14.9523C12.5 16.604 11.6605 17.943 10.625 17.943H5.625C4.58947 17.943 3.75 16.604 3.75 14.9523V8.97109C3.75 7.31942 4.58947 5.98047 5.625 5.98047Z"
-            stroke="#B4965A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M19.375 29.9062H24.375C25.4105 29.9062 26.25 31.2452 26.25 32.8969V38.8781C26.25 40.5298 25.4105 41.8687 24.375 41.8687H19.375C18.3395 41.8687 17.5 40.5298 17.5 38.8781V32.8969C17.5 31.2452 18.3395 29.9062 19.375 29.9062Z"
-            stroke="#B4965A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8.125 17.9434V25.9184C8.125 27.5047 8.52009 29.026 9.22335 30.1477C9.92661 31.2694 10.8804 31.8996 11.875 31.8996H17.5"
-            stroke="#B4965A"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke={stroke}
           />
         </svg>
       );
-    case "fallback":
-    default:
+    case "duplicate":
       return (
-        <svg viewBox="0 0 30 48" fill="none" className={className} aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M10 37.882C10 40.0843 8.88071 41.8695 7.5 41.8695C6.11929 41.8695 5 40.0843 5 37.882C5 35.6798 6.11929 33.8945 7.5 33.8945C8.88071 33.8945 10 35.6798 10 37.882Z"
-            stroke="#B4965A"
-            strokeWidth="2"
+            d="M3.66634 14.6654C2.65801 14.6654 1.83301 13.8404 1.83301 12.832V3.66536C1.83301 2.65703 2.65801 1.83203 3.66634 1.83203H12.833C13.8413 1.83203 14.6663 2.65703 14.6663 3.66536M9.16634 7.33203H18.333C18.8192 7.33203 19.2856 7.52519 19.6294 7.869C19.9732 8.21282 20.1663 8.67913 20.1663 9.16536V18.332C20.1663 18.8183 19.9732 19.2846 19.6294 19.6284C19.2856 19.9722 18.8192 20.1654 18.333 20.1654H9.16634C8.68011 20.1654 8.2138 19.9722 7.86998 19.6284C7.52616 19.2846 7.33301 18.8183 7.33301 18.332V9.16536C7.33301 8.67913 7.52616 8.21282 7.86998 7.869C8.2138 7.52519 8.68011 7.33203 9.16634 7.33203Z"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke={stroke}
           />
+        </svg>
+      );
+    case "timeout":
+      return (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M25 9.96797C25 12.1702 23.8807 13.9555 22.5 13.9555C21.1193 13.9555 20 12.1702 20 9.96797C20 7.76573 21.1193 5.98047 22.5 5.98047C23.8807 5.98047 25 7.76573 25 9.96797Z"
-            stroke="#B4965A"
-            strokeWidth="2"
+            d="M11.0002 5.49884V10.9988L14.6669 12.8322M18.3336 10.9988V15.5822M18.3336 19.2488H18.3427M19.4794 7.51551C18.788 5.8301 17.61 4.38894 16.0959 3.37596C14.5817 2.36297 12.8001 1.82411 10.9784 1.82815C9.15667 1.83218 7.37746 2.37893 5.86783 3.39861C4.35821 4.41829 3.18665 5.86466 2.50267 7.55311C1.81869 9.24157 1.65331 11.0955 2.02765 12.8784C2.40198 14.6612 3.29905 16.2921 4.60436 17.5629C5.90967 18.8337 7.56403 19.6867 9.35628 20.0131C11.1485 20.3395 12.9974 20.1245 14.6669 19.3955"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke={stroke}
           />
+        </svg>
+      );
+    case "reversal":
+      return (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M10 37.882H20C20.9946 37.882 21.9484 37.2519 22.6517 36.1302C23.3549 35.0085 23.75 33.4871 23.75 31.9008C23.75 30.3145 23.3549 28.7931 22.6517 27.6714C21.9484 26.5497 20.9946 25.9195 20 25.9195H10C9.00544 25.9195 8.05161 25.2894 7.34835 24.1677C6.64509 23.046 6.25 21.5246 6.25 19.9383C6.25 18.352 6.64509 16.8306 7.34835 15.7089C8.05161 14.5872 9.00544 13.957 10 13.957H20"
-            stroke="#B4965A"
-            strokeWidth="2"
+            d="M8.25033 3.66797L3.66699 8.2513L8.25033 12.8346M3.66699 8.2513H13.292C13.9541 8.2513 14.6097 8.38171 15.2214 8.63508C15.833 8.88844 16.3888 9.25981 16.857 9.72797C17.3252 10.1961 17.6965 10.7519 17.9499 11.3636C18.2033 11.9753 18.3337 12.6309 18.3337 13.293C18.3337 13.9551 18.2033 14.6106 17.9499 15.2223C17.6965 15.834 17.3252 16.3898 16.857 16.858C16.3888 17.3261 15.833 17.6975 15.2214 17.9509C14.6097 18.2042 13.9541 18.3346 13.292 18.3346H10.0837"
+            strokeWidth="1.55833"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke={stroke}
+          />
+        </svg>
+      );
+    case "mismatch":
+      return (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M16.5 13.75C17.2293 13.75 17.9288 14.0397 18.4445 14.5555C18.9603 15.0712 19.25 15.7707 19.25 16.5C19.25 17.2293 18.9603 17.9288 18.4445 18.4445C17.9288 18.9603 17.2293 19.25 16.5 19.25C15.7707 19.25 15.0712 18.9603 14.5555 18.4445C14.0397 17.9288 13.75 17.2293 13.75 16.5C13.75 15.7707 14.0397 15.0712 14.5555 14.5555C15.0712 14.0397 15.7707 13.75 16.5 13.75ZM16.5 13.75V7.33333C16.5 6.8471 16.3068 6.38079 15.963 6.03697C15.6192 5.69315 15.1529 5.5 14.6667 5.5H11.9167M5.5 8.25C4.77065 8.25 4.07118 7.96027 3.55546 7.44454C3.03973 6.92882 2.75 6.22935 2.75 5.5C2.75 4.77065 3.03973 4.07118 3.55546 3.55546C4.07118 3.03973 4.77065 2.75 5.5 2.75C6.22935 2.75 6.92882 3.03973 7.44454 3.55546C7.96027 4.07118 8.25 4.77065 8.25 5.5C8.25 6.22935 7.96027 6.92882 7.44454 7.44454C6.92882 7.96027 6.22935 8.25 5.5 8.25ZM5.5 8.25V14.6667C5.5 15.1529 5.69315 15.6192 6.03697 15.963C6.38079 16.3068 6.8471 16.5 7.33333 16.5H10.0833"
+            strokeWidth="1.55833"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke={stroke}
+          />
+        </svg>
+      );
+    case "review":
+      return (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M14.6663 10.0833L16.4997 11.9167L20.1663 8.25M14.6663 19.25V17.4167C14.6663 16.4442 14.28 15.5116 13.5924 14.8239C12.9048 14.1363 11.9721 13.75 10.9997 13.75H5.49967C4.52721 13.75 3.59458 14.1363 2.90695 14.8239C2.21932 15.5116 1.83301 16.4442 1.83301 17.4167V19.25M4.58301 6.41667C4.58301 7.38913 4.96932 8.32176 5.65695 9.00939C6.34458 9.69703 7.27721 10.0833 8.24967 10.0833C9.22214 10.0833 10.1548 9.69703 10.8424 9.00939C11.53 8.32176 11.9163 7.38913 11.9163 6.41667C11.9163 5.44421 11.53 4.51158 10.8424 3.82394C10.1548 3.13631 9.22214 2.75 8.24967 2.75C7.27721 2.75 6.34458 3.13631 5.65695 3.82394C4.96932 4.51158 4.58301 5.44421 4.58301 6.41667Z"
+            strokeWidth="1.55833"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke={stroke}
+          />
+        </svg>
+      );
+    case "escalation":
+      return (
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M5.49967 8.25L10.9997 2.75L16.4997 8.25M10.9997 2.75V15.5833M4.58301 19.25H17.4163"
+            strokeWidth="1.55833"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke={stroke}
           />
         </svg>
       );
   }
 }
 
-export function CheckTickIcon({ className = "w-[17px] h-[17px]" }: { className?: string }) {
+export function MomentsAlertIcon() {
   return (
-    <svg viewBox="0 0 17 17" fill="none" className={className} aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
       <path
-        d="M3.1875 9.03125L6.90625 12.75L13.8125 4.25"
-        stroke="white"
-        strokeWidth="2.125"
+        d="M13.3333 24.0006V14.6673M18.6667 24.0006V14.6673M24 24.0006V14.6673M4 29.334H28M8 24.0006V14.6673M14.8253 2.94063C15.1909 2.76124 15.5928 2.66797 16 2.66797C16.4072 2.66797 16.8091 2.76124 17.1747 2.94063L27.628 8.06863C27.7634 8.13496 27.8723 8.24522 27.9369 8.38141C28.0016 8.5176 28.0182 8.67168 27.984 8.8185C27.9498 8.96533 27.8668 9.09623 27.7487 9.18985C27.6305 9.28346 27.4841 9.33426 27.3333 9.33396H4.66667C4.51603 9.33396 4.36983 9.28295 4.2519 9.18922C4.13396 9.0955 4.05124 8.9646 4.01722 8.81785C3.9832 8.6711 3.99989 8.51716 4.06455 8.3811C4.12922 8.24505 4.23806 8.13491 4.37334 8.06863L14.8253 2.94063Z"
+        strokeWidth="2.26667"
         strokeLinecap="round"
         strokeLinejoin="round"
+        stroke="#E3CB97"
       />
     </svg>
   );
 }
 
-export function ExceptionIcon({ id }: { id: string }) {
-  const pathById: Record<string, React.ReactNode> = {
-    reject: (
-      <>
-        <path
-          d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M5.59961 5.59961L18.3996 18.3996" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    hold: (
-      <>
-        <path
-          d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M12 7V12L15 14" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    duplicate: (
-      <>
-        <path
-          d="M10 8H18C19.1046 8 20 8.89543 20 10V18C20 19.1046 19.1046 20 18 20H10C8.89543 20 8 19.1046 8 18V10C8 8.89543 8.89543 8 10 8Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path
-          d="M16 8V5C16 4.73478 15.8946 4.48043 15.7071 4.29289C15.5196 4.10536 15.2652 4 15 4H5C4.73478 4 4.48043 4.10536 4.29289 4.29289C4.10536 4.48043 4 4.73478 4 5V15C4 15.2652 4.10536 15.5196 4.29289 15.7071C4.48043 15.8946 4.73478 16 5 16H8"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-      </>
-    ),
-    timeout: (
-      <path
-        d="M6 2H7M7 2H17M7 2V6L12 12M17 2H18M17 2V6L12 12M6 22H7M7 22H17M7 22V18L12 12M17 22H18M17 22V18L12 12"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        stroke="#34243D"
-      />
-    ),
-    reversal: (
-      <>
-        <path
-          d="M21 12.0005C20.995 13.795 20.4537 15.547 19.4456 17.0315C18.4376 18.5161 17.0087 19.6654 15.3426 20.3319C13.6764 20.9983 11.8491 21.1515 10.0953 20.7717C8.34143 20.3919 6.74117 19.4965 5.5 18.2005M3 12.0005C3.00497 10.206 3.54626 8.45398 4.55435 6.96942C5.56245 5.48487 6.99131 4.33556 8.65745 3.6691C10.3236 3.00265 12.1509 2.84948 13.9047 3.22927C15.6586 3.60906 17.2588 4.50446 18.5 5.80048"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M19 2V6H15M5 22V18H9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    mismatch: (
-      <>
-        <path d="M12 3L2 20H22L12 3Z" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-        <path d="M12 10V14M12 17H12.01" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    manual: (
-      <>
-        <path
-          d="M15 6C15 7.65685 13.6569 9 12 9C10.3431 9 9 7.65685 9 6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M12 9V12M12 12V16M12 12H7M12 12H17M12 16L8 21M12 16L16 21" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    escalation: (
-      <path d="M5 21V4H17L15 8L17 12H5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-    ),
-  };
-
-  return (
-    <svg viewBox="0 0 240 32" fill="none" className="w-[240px] max-w-full h-8 shrink-0" aria-hidden="true">
-      {pathById[id]}
-    </svg>
-  );
-}
-
-export function GovernanceMainIcon({ className = "w-7 h-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M13.9993 4.66602V8.16602M13.9993 8.16602V23.3327M13.9993 8.16602H8.16602M13.9993 8.16602H19.8327M13.9993 23.3327H5.83268M13.9993 23.3327H22.166M8.16602 8.16602L4.66602 16.3327H11.666L8.16602 8.16602ZM19.8327 8.16602L16.3327 16.3327H23.3327L19.8327 8.16602Z"
-        stroke="#B4965A"
-        strokeWidth="1.86667"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function GovernanceRowIcon({ id, className = "w-5 h-5 shrink-0" }: { id: string; className?: string }) {
-  switch (id) {
-    case "legal":
+export function ReconciliationResultIcon({
+  resultKey,
+}: {
+  resultKey: ReconciliationResultRow["key"];
+}) {
+  switch (resultKey) {
+    case "matched":
       return (
-        <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M2.5 17.5H17.5M4.16667 17.5V6.66667L10 2.5L15.8333 6.66667V17.5"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
+            d="M20.9997 7L8.16634 19.8333L2.33301 14M25.6663 11.6667L16.9163 20.4167L15.1663 18.6667"
+            strokeWidth="1.98333"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path
-            d="M7.5 17.4993V12.4993H12.5V17.4993M7.5 9.16602H7.50833M12.5 9.16602H12.5083"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
-    case "language":
+    case "adjusted":
       return (
-        <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M11.666 2.5H5.83268C5.39065 2.5 4.96673 2.67559 4.65417 2.98816C4.34161 3.30072 4.16602 3.72464 4.16602 4.16667V15.8333C4.16602 16.2754 4.34161 16.6993 4.65417 17.0118C4.96673 17.3244 5.39065 17.5 5.83268 17.5H14.166C14.608 17.5 15.032 17.3244 15.3445 17.0118C15.6571 16.6993 15.8327 16.2754 15.8327 15.8333V6.66667L11.666 2.5Z"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
+            d="M15.1664 8.16741L10.1498 3.15075C9.62288 2.6264 8.90978 2.33203 8.16644 2.33203C7.42309 2.33203 6.71 2.6264 6.1831 3.15075L3.14977 6.18408C2.62542 6.71097 2.33105 7.42407 2.33105 8.16741C2.33105 8.91076 2.62542 9.62385 3.14977 10.1507L8.16644 15.1674M9.3331 7.00075L11.6664 4.66741M20.9998 18.6674L23.3331 16.3341M19.8331 12.8341L24.8498 17.8507C25.9464 18.9474 25.9464 20.7207 24.8498 21.8174L21.8164 24.8507C20.7198 25.9474 18.9464 25.9474 17.8498 24.8507L12.8331 19.8341M17.4998 5.83408L22.1664 10.5007M24.7028 7.94808C25.3196 7.33141 25.6662 6.49496 25.6663 5.62274C25.6664 4.75053 25.32 3.91399 24.7034 3.29716C24.0867 2.68034 23.2502 2.33374 22.378 2.33363C21.5058 2.33352 20.6693 2.67991 20.0524 3.29658L4.4821 18.8704C4.21123 19.1405 4.0109 19.473 3.89877 19.8387L2.3576 24.9161C2.32745 25.017 2.32517 25.1242 2.35101 25.2262C2.37685 25.3283 2.42984 25.4215 2.50436 25.4959C2.57889 25.5703 2.67216 25.6232 2.77429 25.6488C2.87641 25.6745 2.98359 25.6721 3.08444 25.6417L8.16294 24.1017C8.5283 23.9906 8.8608 23.7915 9.13127 23.5219L24.7028 7.94808Z"
+            strokeWidth="1.98333"
             strokeLinecap="round"
             strokeLinejoin="round"
-          />
-          <path d="M11.6667 2.5V6.66667H15.8333M7.5 10.8333H12.5M7.5 14.1667H10.8333" stroke="#B4965A" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "licensing":
-      return (
-        <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M11.6667 10.8333L5 17.5L2.5 15L9.16667 8.33333M10.8333 5L15 9.16667L8.33333 2.5M2.5 17.5H9.16667"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
-    case "human":
-    default:
+    case "missing":
       return (
-        <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M12.5 5C12.5 6.38071 11.3807 7.5 10 7.5C8.61929 7.5 7.5 6.38071 7.5 5C7.5 3.61929 8.61929 2.5 10 2.5C11.3807 2.5 12.5 3.61929 12.5 5Z"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
+            d="M10.5003 11.082C10.5003 10.3085 10.8691 9.56662 11.5255 9.01964C12.1818 8.47266 13.0721 8.16537 14.0003 8.16537C14.9286 8.16537 15.8188 8.47266 16.4752 9.01964C17.1316 9.56662 17.5003 10.3085 17.5003 11.082C17.5003 13.4154 15.167 13.4154 14.0003 15.1654M14.0003 19.832H14.012M7.00033 25.6654C6.38149 25.6654 5.78799 25.4195 5.35041 24.982C4.91282 24.5444 4.66699 23.9509 4.66699 23.332V4.66537C4.66699 4.04653 4.91282 3.45304 5.35041 3.01545C5.78799 2.57787 6.38149 2.33203 7.00033 2.33203H16.3337C16.703 2.33144 17.0688 2.4039 17.4099 2.54527C17.7511 2.68663 18.061 2.89409 18.3217 3.1557L22.5077 7.3417C22.77 7.60246 22.978 7.9126 23.1198 8.25422C23.2616 8.59584 23.3343 8.96217 23.3337 9.33203V23.332C23.3337 23.9509 23.0878 24.5444 22.6502 24.982C22.2127 25.4195 21.6192 25.6654 21.0003 25.6654H7.00033Z"
+            strokeWidth="1.98333"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke="#7A602C"
           />
+        </svg>
+      );
+    case "unresolved":
+      return (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
           <path
-            d="M10.0007 7.5V10M10.0007 10V13.3333M10.0007 10H5.83398M10.0007 10H14.1673M10.0007 13.3333L6.66732 17.5M10.0007 13.3333L13.334 17.5"
-            stroke="#B4965A"
-            strokeWidth="1.33333"
+            d="M21 17.5C21.9283 17.5 22.8185 17.8687 23.4749 18.5251C24.1313 19.1815 24.5 20.0717 24.5 21C24.5 21.9283 24.1313 22.8185 23.4749 23.4749C22.8185 24.1313 21.9283 24.5 21 24.5C20.0717 24.5 19.1815 24.1313 18.5251 23.4749C17.8687 22.8185 17.5 21.9283 17.5 21C17.5 20.0717 17.8687 19.1815 18.5251 18.5251C19.1815 17.8687 20.0717 17.5 21 17.5ZM21 17.5V9.33333C21 8.71449 20.7542 8.121 20.3166 7.68342C19.879 7.24583 19.2855 7 18.6667 7H15.1667M7 10.5C6.07174 10.5 5.1815 10.1313 4.52513 9.47487C3.86875 8.8185 3.5 7.92826 3.5 7C3.5 6.07174 3.86875 5.1815 4.52513 4.52513C5.1815 3.86875 6.07174 3.5 7 3.5C7.92826 3.5 8.8185 3.86875 9.47487 4.52513C10.1313 5.1815 10.5 6.07174 10.5 7C10.5 7.92826 10.1313 8.8185 9.47487 9.47487C8.8185 10.1313 7.92826 10.5 7 10.5ZM7 10.5V18.6667C7 19.2855 7.24583 19.879 7.68342 20.3166C8.121 20.7542 8.71449 21 9.33333 21H12.8333"
+            strokeWidth="1.98333"
             strokeLinecap="round"
             strokeLinejoin="round"
+            stroke="#7A602C"
           />
         </svg>
       );
   }
 }
 
-export function PrincipleIcon({ id }: { id: string }) {
-  const pathById: Record<string, React.ReactNode> = {
-    privilege: (
-      <>
-        <path
-          d="M7 11H17C18.1046 11 19 11.8954 19 13V19C19 20.1046 18.1046 21 17 21H7C5.89543 21 5 20.1046 5 19V13C5 11.8954 5.89543 11 7 11Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path
-          d="M8 11V8C8 6.93913 8.42143 5.92172 9.17157 5.17157C9.92172 4.42143 10.9391 4 12 4C13.0609 4 14.0783 4.42143 14.8284 5.17157C15.5786 5.92172 16 6.93913 16 8V11"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-      </>
-    ),
-    tamper: (
-      <path d="M12 3L4 6V12C4 17 7.5 20 12 21C16.5 20 20 17 20 12V6L12 3Z" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-    ),
-    retention: (
-      <>
-        <path
-          d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M12 7V12L15 14" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    logging: (
-      <>
-        <path
-          d="M14 3H7C6.46957 3 5.96086 3.21071 5.58579 3.58579C5.21071 3.96086 5 4.46957 5 5V19C5 19.5304 5.21071 20.0391 5.58579 20.4142C5.96086 20.7893 6.46957 21 7 21H17C17.5304 21 18.0391 20.7893 18.4142 20.4142C18.7893 20.0391 19 19.5304 19 19V8L14 3Z"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M14 3V8H19M9 13H15M9 17H13" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-    segregation: (
-      <path d="M12 3V9M12 9L6 15V21M12 9L18 15V21" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-    ),
-    recovery: (
-      <>
-        <path
-          d="M21 12.0005C20.995 13.795 20.4537 15.547 19.4456 17.0315C18.4376 18.5161 17.0087 19.6654 15.3426 20.3319C13.6764 20.9983 11.8491 21.1515 10.0953 20.7717C8.34143 20.3919 6.74117 19.4965 5.5 18.2005M3 12.0005C3.00497 10.206 3.54626 8.45398 4.55435 6.96942C5.56245 5.48487 6.99131 4.33556 8.65745 3.6691C10.3236 3.00265 12.1509 2.84948 13.9047 3.22927C15.6586 3.60906 17.2588 4.50446 18.5 5.80048"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          stroke="#34243D"
-        />
-        <path d="M19 2V6H15M5 22V18H9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" stroke="#34243D" />
-      </>
-    ),
-  };
-
+export function RedCrossBadgeIcon() {
   return (
-    <svg viewBox="0 0 268 32" fill="none" className="w-[268px] max-w-full h-8 shrink-0" aria-hidden="true">
-      {pathById[id]}
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M13.5 4.5L4.5 13.5M4.5 4.5L13.5 13.5"
+        strokeWidth="1.28333"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#8A2F2F"
+      />
+    </svg>
+  );
+}
+
+export function SecurityPrincipleIcon({
+  itemKey,
+}: {
+  itemKey: SecurityPrincipleItem["key"];
+}) {
+  switch (itemKey) {
+    case "least":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M2.80183 18.8649C2.39547 19.2712 2.16711 19.8222 2.16699 20.3968V22.7498C2.16699 23.0371 2.28113 23.3126 2.48429 23.5158C2.68746 23.719 2.96301 23.8331 3.25033 23.8331H6.50033C6.78764 23.8331 7.06319 23.719 7.26636 23.5158C7.46952 23.3126 7.58366 23.0371 7.58366 22.7498V21.6664C7.58366 21.3791 7.6978 21.1036 7.90096 20.9004C8.10412 20.6972 8.37967 20.5831 8.66699 20.5831H9.75033C10.0376 20.5831 10.3132 20.469 10.5164 20.2658C10.7195 20.0626 10.8337 19.7871 10.8337 19.4998V18.4164C10.8337 18.1291 10.9478 17.8536 11.151 17.6504C11.3541 17.4472 11.6297 17.3331 11.917 17.3331H12.1033C12.6779 17.333 13.2289 17.1046 13.6352 16.6983L14.517 15.8164C16.0226 16.3409 17.6617 16.3389 19.1661 15.8107C20.6705 15.2826 21.9511 14.2595 22.7984 12.9089C23.6457 11.5583 24.0096 9.96012 23.8305 8.37582C23.6515 6.79151 22.94 5.31487 21.8126 4.18747C20.6852 3.06006 19.2086 2.34863 17.6243 2.16956C16.04 1.99049 14.4418 2.35439 13.0912 3.20171C11.7406 4.04904 10.7175 5.32963 10.1893 6.834C9.66117 8.33836 9.65917 9.97745 10.1837 11.4831L2.80183 18.8649ZM17.3337 8.12477C17.3337 8.26843 17.3907 8.4062 17.4923 8.50778C17.5939 8.60937 17.7317 8.66643 17.8753 8.66643C18.019 8.66643 18.1568 8.60937 18.2583 8.50778C18.3599 8.4062 18.417 8.26843 18.417 8.12477C18.417 7.98111 18.3599 7.84333 18.2583 7.74175C18.1568 7.64017 18.019 7.5831 17.8753 7.5831C17.7317 7.5831 17.5939 7.64017 17.4923 7.74175C17.3907 7.84333 17.3337 7.98111 17.3337 8.12477Z"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+    case "tamper":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M13.0003 10.8346C12.4257 10.8346 11.8746 11.0629 11.4683 11.4692C11.0619 11.8756 10.8337 12.4267 10.8337 13.0013C10.8337 14.1063 10.7253 15.7205 10.552 17.3346M15.167 14.2146C15.167 16.793 15.167 21.1263 14.0837 23.8346M18.7312 22.773C18.8612 22.123 19.197 20.2813 19.2728 19.5013M2.16699 13.0013C2.16699 10.7276 2.8824 8.51148 4.21187 6.66694C5.54134 4.8224 7.41748 3.44292 9.57453 2.7239C11.7316 2.00488 14.0602 1.98279 16.2305 2.66074C18.4008 3.33869 20.3028 4.68232 21.667 6.5013M2.16699 17.3346H2.17783M23.617 17.3346C23.8337 15.168 23.7589 11.5345 23.617 10.8346M5.41699 21.1263C5.95866 19.5013 6.50033 16.2513 6.50033 13.0013C6.49923 12.2634 6.62379 11.5307 6.86866 10.8346M9.37116 23.8346C9.59866 23.1196 9.85866 22.4046 9.98866 21.668M9.75033 7.36797C10.7388 6.7973 11.86 6.49695 13.0014 6.49713C14.1427 6.49732 15.2639 6.79802 16.2521 7.36901C17.2404 7.94 18.0609 8.76114 18.6311 9.74984C19.2013 10.7385 19.5011 11.86 19.5003 13.0013V15.168"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+    case "retention":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M4.33366 8.66667V20.5833C4.33366 21.158 4.56193 21.7091 4.96826 22.1154C5.37459 22.5217 5.92569 22.75 6.50033 22.75H19.5003C20.075 22.75 20.6261 22.5217 21.0324 22.1154C21.4387 21.7091 21.667 21.158 21.667 20.5833V8.66667M10.8337 13H15.167M3.25033 3.25H22.7503C23.0376 3.25 23.3132 3.36414 23.5164 3.5673C23.7195 3.77047 23.8337 4.04602 23.8337 4.33333V7.58333C23.8337 7.87065 23.7195 8.1462 23.5164 8.34937C23.3132 8.55253 23.0376 8.66667 22.7503 8.66667H3.25033C2.96301 8.66667 2.68746 8.55253 2.48429 8.34937C2.28113 8.1462 2.16699 7.87065 2.16699 7.58333V4.33333C2.16699 4.04602 2.28113 3.77047 2.48429 3.5673C2.68746 3.36414 2.96301 3.25 3.25033 3.25Z"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+    case "logging":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M16.2503 13H10.8337M16.2503 8.66667H10.8337M20.5837 18.4167V5.41667C20.5837 4.84203 20.3554 4.29093 19.9491 3.8846C19.5427 3.47827 18.9916 3.25 18.417 3.25H4.33366M20.5837 18.4167H22.7503C23.0376 18.4167 23.3132 18.5308 23.5164 18.734C23.7195 18.9371 23.8337 19.2127 23.8337 19.5V20.5833C23.8337 21.158 23.6054 21.7091 23.1991 22.1154C22.7927 22.5217 22.2416 22.75 21.667 22.75H8.66699M20.5837 18.4167H11.917C11.6297 18.4167 11.3541 18.5308 11.151 18.734C10.9478 18.9371 10.8337 19.2127 10.8337 19.5V20.5833C10.8337 21.158 10.6054 21.7091 10.1991 22.1154C9.79273 22.5217 9.24163 22.75 8.66699 22.75M4.33366 3.25C4.90829 3.25 5.45939 3.47827 5.86572 3.8846C6.27205 4.29093 6.50033 4.84203 6.50033 5.41667V8.66667M4.33366 3.25C3.75902 3.25 3.20792 3.47827 2.80159 3.8846C2.39527 4.29093 2.16699 4.84203 2.16699 5.41667V7.58333C2.16699 7.87065 2.28113 8.1462 2.48429 8.34937C2.68746 8.55253 2.96301 8.66667 3.25033 8.66667H6.50033M8.66699 22.75C8.09236 22.75 7.54126 22.5217 7.13493 22.1154C6.7286 21.7091 6.50033 21.158 6.50033 20.5833V8.66667"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+    case "segregation":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M2.167 13.0017C2.16648 13.2089 2.2254 13.4119 2.33677 13.5866C2.44814 13.7614 2.60728 13.9005 2.79533 13.9875L12.112 18.2234C12.3928 18.3505 12.6975 18.4163 13.0057 18.4163C13.314 18.4163 13.6187 18.3505 13.8995 18.2234L23.1945 13.9984C23.3863 13.9122 23.5488 13.772 23.6623 13.5951C23.7758 13.4181 23.8353 13.2119 23.8337 13.0017M2.167 18.4184C2.16648 18.6256 2.2254 18.8286 2.33677 19.0033C2.44814 19.178 2.60728 19.3172 2.79533 19.4042L12.112 23.64C12.3928 23.7672 12.6975 23.8329 13.0057 23.8329C13.314 23.8329 13.6187 23.7672 13.8995 23.64L23.1945 19.415C23.3863 19.3288 23.5488 19.1887 23.6623 19.0117C23.7758 18.8348 23.8353 18.6286 23.8337 18.4184M13.8995 2.36336C13.6172 2.2346 13.3106 2.16797 13.0003 2.16797C12.6901 2.16797 12.3834 2.2346 12.1012 2.36336L2.817 6.58836C2.62476 6.67312 2.46131 6.81195 2.34657 6.98795C2.23183 7.16395 2.17074 7.36951 2.17074 7.57961C2.17074 7.7897 2.23183 7.99527 2.34657 8.17126C2.46131 8.34726 2.62476 8.48609 2.817 8.57086L12.112 12.8067C12.3943 12.9354 12.7009 13.0021 13.0112 13.0021C13.3214 13.0021 13.6281 12.9354 13.9103 12.8067L23.2053 8.58169C23.3976 8.49693 23.561 8.35809 23.6758 8.18209C23.7905 8.0061 23.8516 7.80054 23.8516 7.59044C23.8516 7.38034 23.7905 7.17478 23.6758 6.99878C23.561 6.82279 23.3976 6.68395 23.2053 6.59919L13.8995 2.36336Z"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+    case "recovery":
+      return (
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M3.25 13C3.25 14.9284 3.82183 16.8134 4.89317 18.4168C5.96452 20.0202 7.48726 21.2699 9.26884 22.0078C11.0504 22.7458 13.0108 22.9389 14.9021 22.5627C16.7934 22.1865 18.5307 21.2579 19.8943 19.8943C21.2579 18.5307 22.1865 16.7934 22.5627 14.9021C22.9389 13.0108 22.7458 11.0504 22.0078 9.26884C21.2699 7.48726 20.0202 5.96452 18.4168 4.89317C16.8134 3.82183 14.9284 3.25 13 3.25C10.2743 3.26025 7.65805 4.32383 5.69833 6.21833L3.25 8.66667M8.66667 8.66667H3.25V3.25"
+            strokeWidth="1.84167"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#E3CB97"
+          />
+        </svg>
+      );
+  }
+}
+
+export function WhyPortfolioIcon({
+  iconKey,
+}: {
+  iconKey: "workflows" | "evidence" | "patience";
+}) {
+  switch (iconKey) {
+    case "workflows":
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M2 12.0004C1.99953 12.1916 2.05392 12.379 2.15672 12.5403C2.25952 12.7016 2.40642 12.83 2.58 12.9104L11.18 16.8204C11.4392 16.9377 11.7205 16.9984 12.005 16.9984C12.2895 16.9984 12.5708 16.9377 12.83 16.8204L21.41 12.9204C21.587 12.8408 21.737 12.7114 21.8418 12.5481C21.9466 12.3847 22.0015 12.1944 22 12.0004M2 17.0004C1.99953 17.1916 2.05392 17.379 2.15672 17.5403C2.25952 17.7016 2.40642 17.83 2.58 17.9104L11.18 21.8204C11.4392 21.9377 11.7205 21.9984 12.005 21.9984C12.2895 21.9984 12.5708 21.9377 12.83 21.8204L21.41 17.9204C21.587 17.8408 21.737 17.7114 21.8418 17.5481C21.9466 17.3847 22.0015 17.1944 22 17.0004M12.83 2.18036C12.5694 2.06151 12.2864 2 12 2C11.7136 2 11.4306 2.06151 11.17 2.18036L2.6 6.08036C2.42255 6.1586 2.27168 6.28676 2.16577 6.44921C2.05985 6.61167 2.00346 6.80142 2.00346 6.99536C2.00346 7.18929 2.05985 7.37904 2.16577 7.5415C2.27168 7.70396 2.42255 7.83211 2.6 7.91036L11.18 11.8204C11.4406 11.9392 11.7236 12.0007 12.01 12.0007C12.2964 12.0007 12.5794 11.9392 12.84 11.8204L21.42 7.92036C21.5975 7.84211 21.7483 7.71396 21.8542 7.5515C21.9602 7.38904 22.0166 7.19929 22.0166 7.00536C22.0166 6.81142 21.9602 6.62167 21.8542 6.45921C21.7483 6.29676 21.5975 6.1686 21.42 6.09036L12.83 2.18036Z"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#7A602C"
+          />
+        </svg>
+      );
+    case "evidence":
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M15 12H10M15 8H10M19 17V5C19 4.46957 18.7893 3.96086 18.4142 3.58579C18.0391 3.21071 17.5304 3 17 3H4M19 17H21C21.2652 17 21.5196 17.1054 21.7071 17.2929C21.8946 17.4804 22 17.7348 22 18V19C22 19.5304 21.7893 20.0391 21.4142 20.4142C21.0391 20.7893 20.5304 21 20 21H8M19 17H11C10.7348 17 10.4804 17.1054 10.2929 17.2929C10.1054 17.4804 10 17.7348 10 18V19C10 19.5304 9.78929 20.0391 9.41421 20.4142C9.03914 20.7893 8.53043 21 8 21M4 3C4.53043 3 5.03914 3.21071 5.41421 3.58579C5.78929 3.96086 6 4.46957 6 5V8M4 3C3.46957 3 2.96086 3.21071 2.58579 3.58579C2.21071 3.96086 2 4.46957 2 5V7C2 7.26522 2.10536 7.51957 2.29289 7.70711C2.48043 7.89464 2.73478 8 3 8H6M8 21C7.46957 21 6.96086 20.7893 6.58579 20.4142C6.21071 20.0391 6 19.5304 6 19V8"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#7A602C"
+          />
+        </svg>
+      );
+    case "patience":
+      return (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+          <path
+            d="M10 17.9995V10.9995M14 17.9995V10.9995M18 17.9995V10.9995M3 21.9995H21M6 17.9995V10.9995M11.119 2.20449C11.3932 2.06995 11.6946 2 12 2C12.3054 2 12.6068 2.06995 12.881 2.20449L20.721 6.0505C20.8225 6.10024 20.9042 6.18294 20.9527 6.28508C21.0012 6.38722 21.0136 6.50278 20.988 6.6129C20.9623 6.72302 20.9001 6.8212 20.8115 6.89141C20.7229 6.96162 20.6131 6.99972 20.5 6.99949H3.5C3.38702 6.9995 3.27737 6.96123 3.18892 6.89094C3.10047 6.82065 3.03843 6.72247 3.01292 6.61241C2.9874 6.50235 2.99992 6.38689 3.04842 6.28485C3.09692 6.18281 3.17855 6.10021 3.28 6.0505L11.119 2.20449Z"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            stroke="#7A602C"
+          />
+        </svg>
+      );
+  }
+}
+
+export function PartnerCheckIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M15 4.5L6.75 12.75L3 9"
+        strokeWidth="1.28333"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#D9BF86"
+      />
+    </svg>
+  );
+}
+
+export function PartnerCrossIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0" aria-hidden="true">
+      <path
+        d="M13.5 4.5L4.5 13.5M4.5 4.5L13.5 13.5"
+        strokeWidth="1.28333"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke="#D9BF86"
+      />
+    </svg>
+  );
+}
+
+export function FaqToggleIcon({ isOpen }: { isOpen: boolean }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+      aria-hidden="true"
+    >
+      <path d="M10 2V18M2 10H18" strokeWidth="2" stroke="#7A602C" />
     </svg>
   );
 }
