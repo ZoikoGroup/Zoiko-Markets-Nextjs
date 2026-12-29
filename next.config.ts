@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     // (The SVGs under /public still work, so dangerouslyAllowSVG is not needed.)
     unoptimized: true,
   },
+  experimental: {
+    // Prevent Turbopack persistent cache compaction/restore panics on Windows/OneDrive.
+    turbopackFileSystemCacheForDev: false,
+  },
 };
 
 export default nextConfig;
